@@ -2,21 +2,31 @@
 Pruebas Unitarias para el Servicio de Aprovisionamiento de Aulas Virtuales (VirtualRoomService).
 Valida:
 - Reconocimiento y validación estricta de URLs de plataformas soportadas (Google Meet, MS Teams, Zoom, Discord).
-- Rechazo y normalización de entradas vacías o marcadores 'auto'.
-- Generación de enlaces Google Meet estandarizados con formato 'https://meet.google.com/upt-xxx-yyyy'.
+- Rechazo y normalización de entradas vacías, marcadores 'auto' o enlaces de Meet fuera del estándar 3-4-3.
+- Generación de enlaces Google Meet estándar con formato 'https://meet.google.com/[a-z]{3}-[a-z]{4}-[a-z]{3}'.
 - Integración en OfferService.publish_offer para aprovisionamiento desatendido sin APIs institucionales.
 """
+
+import re
 
 from app.schemas.offer import PublishOfferPayload
 from app.services.offer_service import OfferService
 from app.services.virtual_room_service import VirtualRoomService
 
+MEET_URL_RE = re.compile(r"^https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}$")
+
 
 def test_virtual_room_service_url_validation():
-    """Valida que reconozca enlaces reales de plataformas de teleconferencia."""
-    # Google Meet
+    """Valida que reconozca enlaces reales de plataformas de teleconferencia y rechace Meet malformados."""
+    # Google Meet válido (10 letras minúsculas en bloques 3-4-3)
     assert VirtualRoomService.is_valid_meeting_url("https://meet.google.com/abc-defg-hij") is True
-    assert VirtualRoomService.is_valid_meeting_url("http://meet.google.com/upt-algo-1234") is True
+    assert VirtualRoomService.is_valid_meeting_url("http://meet.google.com/xyz-uvwx-rst") is True
+
+    # Google Meet malformado (números, bloques de longitud distinta o mayúsculas) -> rechazado
+    assert VirtualRoomService.is_valid_meeting_url("http://meet.google.com/upt-algo-1234") is False
+    assert VirtualRoomService.is_valid_meeting_url("https://meet.google.com/upt-si914-36a9") is False
+    assert VirtualRoomService.is_valid_meeting_url("https://meet.google.com/ABC-DEFG-HIJ") is False
+    assert VirtualRoomService.is_valid_meeting_url("https://meet.google.com/upt-hist") is False
 
     # MS Teams
     assert (
@@ -40,39 +50,41 @@ def test_virtual_room_service_url_validation():
 
 
 def test_virtual_room_service_generate_meet_url():
-    """Verifica que la generación de URL Meet cumpla el estándar institucional."""
-    url = VirtualRoomService.generate_google_meet_url("SES-42")
-    assert url.startswith("https://meet.google.com/upt-ses42-")
-    # Sufijo hex de 4 caracteres
-    suffix = url.split("-")[-1]
-    assert len(suffix) == 4
+    """Verifica que la generación de URL Meet cumpla el estándar oficial 3-4-3 de letras minúsculas."""
+    for _ in range(20):
+        url = VirtualRoomService.generate_google_meet_url("SES-42")
+        assert MEET_URL_RE.match(url), f"URL Meet fuera de estándar: {url}"
 
 
 def test_virtual_room_service_resolve_virtual_room_behaviors():
     """Verifica la resolución según enlace provisto, disparador automático o fallback."""
-    # 1. Sin enlace provisto -> Genera automáticamente Meet
+    # 1. Sin enlace provisto -> Genera automáticamente Meet 3-4-3
     r1 = VirtualRoomService.resolve_virtual_room(None, "SES-10")
-    assert r1.startswith("https://meet.google.com/upt-ses10-")
+    assert MEET_URL_RE.match(r1)
 
-    # 2. Trigger 'auto' o 'generar' -> Genera automáticamente Meet
+    # 2. Trigger 'auto' o 'generar' -> Genera automáticamente Meet 3-4-3
     r2 = VirtualRoomService.resolve_virtual_room("auto", "SES-20")
-    assert r2.startswith("https://meet.google.com/upt-ses20-")
+    assert MEET_URL_RE.match(r2)
     r2_bis = VirtualRoomService.resolve_virtual_room("generar automáticamente", "SES-21")
-    assert r2_bis.startswith("https://meet.google.com/upt-ses21-")
+    assert MEET_URL_RE.match(r2_bis)
 
     # 3. Enlace propio válido del mentor (ej. Zoom) -> Se preserva íntegro
     custom_zoom = "https://zoom.us/j/9876543210"
     r3 = VirtualRoomService.resolve_virtual_room(custom_zoom, "SES-30")
     assert r3 == custom_zoom
 
-    # 4. Enlace propio de Google Meet -> Se preserva íntegro
+    # 4. Enlace propio válido de Google Meet (3-4-3 minúsculas) -> Se preserva íntegro
     custom_meet = "https://meet.google.com/xyz-uvwx-rst"
     r4 = VirtualRoomService.resolve_virtual_room(custom_meet, "SES-40")
     assert r4 == custom_meet
 
-    # 5. Texto inválido no URL -> Aplica fallback a enlace Meet estándar
+    # 5. Enlace malformado de Google Meet -> Reemplazado por enlace estándar 3-4-3
+    r4_bad = VirtualRoomService.resolve_virtual_room("https://meet.google.com/upt-si914-36a9", "SES-41")
+    assert MEET_URL_RE.match(r4_bad)
+
+    # 6. Texto inválido no URL -> Aplica fallback a enlace Meet estándar 3-4-3
     r5 = VirtualRoomService.resolve_virtual_room("sala 101 sin internet", "SES-50")
-    assert r5.startswith("https://meet.google.com/upt-ses50-")
+    assert MEET_URL_RE.match(r5)
 
 
 def test_offer_service_virtual_room_auto_provisioning():
@@ -106,5 +118,5 @@ def test_offer_service_virtual_room_auto_provisioning():
     )
 
     assert res.estado == "PUBLICADA"
-    assert res.espacio_asignado.startswith("https://meet.google.com/upt-ses")
-    assert res.offer.espacio_asignado.startswith("https://meet.google.com/upt-ses")
+    assert MEET_URL_RE.match(res.espacio_asignado)
+    assert MEET_URL_RE.match(res.offer.espacio_asignado)

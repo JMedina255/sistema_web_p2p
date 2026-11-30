@@ -10,6 +10,7 @@ Trazabilidad directa con el Catálogo Oficial de Pruebas EPIS-UPT:
 """
 
 import io
+import re
 import time
 
 import openpyxl
@@ -91,8 +92,8 @@ def test_cus06_u04_virtual_provisioning_meet_and_discord():
         duracion_minutos=120,
     )
     assert res_meet["plataforma"] == "GOOGLE_MEET"
-    assert res_meet["enlace_reunion"].startswith("https://meet.google.com/")
-    assert len(res_meet["codigo_reunion"]) > 5
+    assert re.match(r"^https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}$", res_meet["enlace_reunion"])
+    assert re.match(r"^[a-z]{3}-[a-z]{4}-[a-z]{3}$", res_meet["codigo_reunion"])
     assert res_meet["duracion_minutos"] == 120
 
     # 2. Discord

@@ -540,7 +540,7 @@ export class MockRecommendationAdapter {
         modalidad: 'virtual',
         aforo_maximo: 20,
         aforo_disponible: 15,
-        espacio_asignado: 'https://meet.google.com/upt-calc-101-demo',
+        espacio_asignado: 'https://meet.google.com/cal-culo-uno',
         mentor_email: 'mentor.demo@upt.pe',
         mentor_nombre: 'Carlos Mentor Demo',
         mentor_ciclo: 9,

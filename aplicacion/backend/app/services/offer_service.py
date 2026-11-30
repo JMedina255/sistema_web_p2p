@@ -86,7 +86,7 @@ def seed_default_offers_in_memory() -> None:
                 "duracion_minutos": 90,
                 "modalidad": "virtual",
                 "aforo_maximo": 20,
-                "espacio_asignado": "https://meet.google.com/upt-epis-algo202",
+                "espacio_asignado": "https://meet.google.com/alg-orit-mos",
                 "mentor_nombre": "Renzo Antonio Antayhua Mamani",
                 "notas_adicionales": "Sesión práctica con profiling de algoritmos en C++.",
                 "estado": "PUBLICADA",

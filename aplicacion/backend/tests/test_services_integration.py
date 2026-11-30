@@ -335,6 +335,8 @@ def test_virtual_room_service_query_params_and_safeguards():
         is True
     )
 
-    # Invocación con None no debe lanzar TypeError
+    # Invocación con None no debe lanzar TypeError y debe cumplir formato estándar 3-4-3
+    import re
+
     meet_url = VirtualRoomService.generate_google_meet_url(None)
-    assert meet_url.startswith("https://meet.google.com/upt-epis-")
+    assert re.match(r"^https://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}$", meet_url)

@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import logging
 import re
-import uuid
+import secrets
+import string
 
 logger = logging.getLogger("app.virtual_room")
 
@@ -18,13 +19,15 @@ class VirtualRoomService:
     """
     Gestor de salas virtuales para sesiones de mentoría (CUS06 / RN-07):
     - Valida enlaces proporcionados por el mentor (Google Meet, Microsoft Teams, Zoom, Discord).
-    - Genera enlaces deterministas e institucionales de Google Meet (@upt.pe) cuando se solicita modo automático.
+    - Genera enlaces estándar de Google Meet (https://meet.google.com/xxx-xxxx-xxx) en modo automático.
     - Sanitiza y normaliza la URL final persistida en 'espacio_asignado'.
     """
 
     # Expresiones regulares de plataformas de videoconferencia soportadas
+    MEET_HOST_PATTERN = re.compile(r"^https?://meet\.google\.com(?:/|$|\?)", re.IGNORECASE)
     PATTERNS = {
-        "meet": re.compile(r"^https?://meet\.google\.com/[a-z0-9\-]+(\?[^\s]*)?$", re.IGNORECASE),
+        # Formato estándar oficial de Google Meet: 10 letras minúsculas en bloques 3-4-3
+        "meet": re.compile(r"^https?://meet\.google\.com/[a-z]{3}-[a-z]{4}-[a-z]{3}(\?[^\s]*)?$"),
         "teams": re.compile(
             r"^https?://([a-zA-Z0-9\-]+\.)?teams\.(microsoft|live)\.com/[^\s]+$", re.IGNORECASE
         ),
@@ -49,11 +52,16 @@ class VirtualRoomService:
     def is_valid_meeting_url(cls, url: str) -> bool:
         """
         Verifica si la cadena corresponde a un enlace válido de videoconferencia.
+        Para Google Meet exige estrictamente el formato https://meet.google.com/[a-z]{3}-[a-z]{4}-[a-z]{3}.
         """
         if not url:
             return False
         clean = url.strip()
-        for pattern in cls.PATTERNS.values():
+        if cls.MEET_HOST_PATTERN.match(clean):
+            return bool(cls.PATTERNS["meet"].match(clean))
+        for name, pattern in cls.PATTERNS.items():
+            if name == "meet":
+                continue
             if pattern.match(clean):
                 return True
         return bool(cls.GENERIC_URL_PATTERN.match(clean))
@@ -61,13 +69,12 @@ class VirtualRoomService:
     @classmethod
     def generate_google_meet_url(cls, session_code: str | None = None) -> str:
         """
-        Genera un enlace estándar de Google Meet con prefijo institucional y sufijo pseudoaleatorio.
-        Ejemplo: https://meet.google.com/upt-ses-1-a1b2
+        Genera un enlace estándar de Google Meet con 10 letras minúsculas separadas
+        en bloques de 3, 4 y 3 caracteres (https://meet.google.com/abc-defg-hij).
         """
-        raw_code = str(session_code or "")
-        clean_code = re.sub(r"[^a-zA-Z0-9]", "", raw_code).lower() or "epis"
-        unique_suffix = uuid.uuid4().hex[:4]
-        return f"https://meet.google.com/upt-{clean_code}-{unique_suffix}"
+        _ = session_code
+        letters = "".join(secrets.choice(string.ascii_lowercase) for _ in range(10))
+        return f"https://meet.google.com/{letters[:3]}-{letters[3:7]}-{letters[7:10]}"
 
     @classmethod
     def resolve_virtual_room(

@@ -259,7 +259,7 @@ describe('offerService (T-14 / RF08 / CUS06 / RN-04 / RN-05)', () => {
 
     it('3. Genera enlaces virtuales y aulas sugeridas coherentes', () => {
       const link = offerService.generateVirtualLink('CI-101');
-      expect(link).toMatch(/^https:\/\/meet\.google\.com\/upt-ci101-[a-z0-9]+/);
+      expect(link).toMatch(/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/);
 
       const room = offerService.suggestClassroom();
       expect(room).toContain('EPIS');
@@ -284,7 +284,7 @@ describe('offerService (T-14 / RF08 / CUS06 / RN-04 / RN-05)', () => {
 
       const res = await offerService.publishOffer(virtualPayload);
       expect(res.estado).toBe('PUBLICADA');
-      expect(res.espacio_asignado).toMatch(/^https:\/\/meet\.google\.com\/upt-ci101-[a-z0-9]+/);
+      expect(res.espacio_asignado).toMatch(/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/);
     });
   });
 

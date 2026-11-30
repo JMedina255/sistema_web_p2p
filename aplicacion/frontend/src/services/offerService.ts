@@ -124,7 +124,7 @@ export const SUGGESTED_CLASSROOMS = [
  * Enlaces virtuales sugeridos para aprovisionamiento (RN-07)
  */
 export const SUGGESTED_VIRTUAL_PLATFORMS = [
-  { id: 'meet', label: 'Google Meet Institucional UPT (@upt.pe)', prefix: 'https://meet.google.com/upt-epis-' },
+  { id: 'meet', label: 'Google Meet Institucional UPT (@upt.pe)', prefix: 'https://meet.google.com/' },
   { id: 'discord', label: 'Servidor Oficial Discord EPIS (Canal Tutoría)', prefix: 'https://discord.gg/epis-upt-room-' },
 ];
 
@@ -476,15 +476,21 @@ export const offerService = {
   },
 
   /**
-   * Helper para generar enlace de reunión virtual estándar institucional sin Math.random().
+   * Helper para generar enlace de Google Meet en formato estándar (3-4-3 letras minúsculas) sin Math.random().
    */
   generateVirtualLink(subjectCode: string): string {
-    const codePrefix = subjectCode.toLowerCase().replace(/[^a-z0-9]/g, '') || 'epis';
-    // Generación determinista / estándar de sala virtual sin recurrir a Math.random()
-    const suffix = typeof crypto !== 'undefined' && crypto.randomUUID
-      ? crypto.randomUUID().replace(/-/g, '').slice(0, 4)
-      : Date.now().toString(36).slice(-4);
-    return `https://meet.google.com/upt-${codePrefix}-${suffix}`;
+    const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+    const bytes = new Uint8Array(10);
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      crypto.getRandomValues(bytes);
+    } else {
+      const seed = `${subjectCode || 'epis'}${Date.now()}`;
+      for (let i = 0; i < 10; i++) {
+        bytes[i] = (seed.charCodeAt(i % seed.length) + i * 31) % 26;
+      }
+    }
+    const letters = Array.from(bytes, (b) => alphabet[b % 26]).join('');
+    return `https://meet.google.com/${letters.slice(0, 3)}-${letters.slice(3, 7)}-${letters.slice(7, 10)}`;
   },
 
   /**

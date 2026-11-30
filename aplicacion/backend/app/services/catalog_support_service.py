@@ -236,11 +236,12 @@ class ServicioAprovisionamientoMeet:
         duracion_minutos: int = 120,
     ) -> dict[str, Any]:
         """
-        Genera un enlace y código de sala virtual en Google Meet para la mentoría virtual.
+        Genera un enlace y código de sala virtual en Google Meet con formato estándar 3-4-3 en minúsculas.
         """
         raw_seed = f"{titulo}:{str(fecha_inicio)}:{datetime.now(UTC).timestamp()}"
-        slug_hash = hashlib.md5(raw_seed.encode("utf-8")).hexdigest()[:10]
-        meet_code = f"upt-{slug_hash[:4]}-{slug_hash[4:7]}"
+        digest = hashlib.sha256(raw_seed.encode("utf-8")).digest()
+        letters = "".join(chr(ord("a") + (b % 26)) for b in digest[:10])
+        meet_code = f"{letters[:3]}-{letters[3:7]}-{letters[7:10]}"
         meet_url = f"https://meet.google.com/{meet_code}"
 
         return {
