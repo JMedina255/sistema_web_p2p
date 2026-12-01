@@ -70,8 +70,8 @@ La Figura 4 citaba componentes como `NotificationBell` y contratos separados en 
 
 Los ocho primeros casos aportan una acción visible o una participación administrativa relacionada. Los seis restantes se estudian como propuestas. La prioridad indica el orden para exponer, no el valor institucional del requisito.
 
-| Módulo | CUS | Denominación oficial del catálogo de trabajo | Participación | Prioridad para la exposición |
-|---|---|---|---|---|
+| Módulo | CUS | Denominación oficial del catálogo de trabajo | Participación |
+|---|---|---|---|
 | MOD-01 | CUS-001 | [Iniciar sesión institucional con 2FA](#cus-001) | Compartida con estudiantes | 
 | MOD-01 | CUS-010 | [Gestionar asignación de roles de usuario](#cus-010) | Directa y exclusiva para los cambios de rol Mentor |
 | MOD-03 | CUS-023 | [Evaluar quórum y ejecutar corte automático (T-24h)](#cus-023) | Compartida · supervisión administrativa, corte automático y contingencia del mentor | 
