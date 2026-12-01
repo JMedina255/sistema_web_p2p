@@ -1,0 +1,64 @@
+@startuml
+title Sistema Web P2P — Paquetes funcionales vigentes\nDOC-ADM-02 · EPIS-UPT
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam packageStyle rectangle
+skinparam packageBorderColor #1C2A59
+skinparam packageFontColor #1C2A59
+skinparam ArrowColor #475569
+skinparam nodesep 35
+skinparam ranksep 55
+
+package "MOD-01 · Seguridad, Autenticación y Gobernanza" as Seguridad #EBF3FB {
+  package "Iniciar sesión\nOTP y Google según entorno" {}
+  package "Consentimiento\ninformado" {}
+  package "Asignar y revocar\nrol Mentor" {}
+}
+
+package "MOD-02 · Ofertas de Mentoría y Gestión de Recursos" as Ofertas #EBF3FB {
+  package "Mi perfil\nDisponibilidad y preferencia de rol" {}
+  package "Publicar mentoría\nHorario y ambiente" {}
+  package "Banco de demanda\nConsulta del Mentor" {}
+}
+
+package "MOD-03 · Recomendaciones, Reservas y Quórum" as Reservas #EBF3FB {
+  package "Explorar mentorías\nRecomendación y demanda" {}
+  package "Mis reservas\nCupo, ratificación y desistimiento" {}
+  package "Corte y quórum\nEvaluación y contingencia" {}
+}
+
+package "MOD-04 · Ejecución y Seguimiento Académico" as Ejecucion #EBF3FB {
+  package "Mis sesiones / Mis reservas\nAsistencia, bitácora e historial" {}
+  package "Encuesta de sesión\nEstudiante asistente" {}
+  package "Mis constancias\nHoras visadas, PDF y folio" {}
+}
+
+package "MOD-05 · Administración y Analítica Institucional" as Gestion #EBF3FB {
+  package "Cursos y catálogo curricular\nConsulta pública y mantenimiento" {}
+  package "Cronograma de aulas\nImportación y franjas libres" {}
+  package "Panel de Administración\nQuórum, visado y estado del sistema" {}
+}
+
+package "Funciones previstas" as Futuro #FFF2CB {
+  package "MOD-02 · Comité evaluador" #FFF2CB {}
+  package "MOD-04 · Justificación de inasistencia y consulta por Tutor" #FFF2CB {}
+  package "MOD-05 · Analítica, reportes, auditoría de seguridad,\nparámetros y gestión de proveedores virtuales" #FFF2CB {}
+}
+
+Ofertas .up.> Seguridad : permiso de publicación
+Reservas .up.> Ofertas : ofertas y perfil
+Ejecucion .up.> Reservas : sesiones y reservas
+Ofertas .right.> Gestion : cursos y franjas libres
+Gestion .down.> Reservas : consulta de quórum
+Gestion .down.> Ejecucion : revisión y visado de bitácoras
+Ejecucion -[hidden]down- Futuro
+
+legend bottom
+  |= Color |= Qué representa |
+  |<#EBF3FB> Azul claro | Módulo con funciones identificadas |
+  |<#FFF2CB> Amarillo | Capacidad prevista sin operación acreditada |
+  Flecha punteada: de quien utiliza la función o los datos a quien los provee.
+  Las rutas privadas requieren sesión y consentimiento. El visitante puede consultar «Cursos».
+endlegend
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-015_caso_de_uso.puml
+left to right direction
+title CUS-015 — Configurar parámetros del algoritmo de recomendación\nCaso de uso · DOC-ADM-02 · Escenario propuesto
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-015 — Configurar parámetros\ndel algoritmo de recomendación" as UC #FFF2CB
+  usecase "Consultar valores vigentes" as v #FFF2CB
+  usecase "Validar parámetros" as e #FFF2CB
+  usecase "A002 · Restaurar valores\naprobados" as r #FFF2CB
+  usecase "Comprobar con datos de prueba" as p #FFF2CB
+}
+a -- UC
+UC ..> v : <<include>>
+UC ..> e : <<include>>
+r ..> UC : <<extend>>\n[Existe versión autorizada]
+p ..> e : <<extend>>\n[Prueba previa autorizada]
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Cancelar edición
+  A002 · Restaurar valores aprobados
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Valores fuera de rango
+  E002 · Permisos insuficientes
+  E003 · Fallo de aplicación
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

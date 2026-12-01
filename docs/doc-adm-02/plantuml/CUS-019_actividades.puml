@@ -1,0 +1,116 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-019_actividades.puml
+title CUS-019 — Consultar bitácoras de mentoría por tutor\nActividades · DOC-ADM-02 · Alcance parcial
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #475569
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #1C2A59
+  FontColor #1C2A59
+  DiamondBackgroundColor #FEF9C3
+  DiamondBorderColor #B99451
+}
+skinparam swimlane {
+  BorderColor #CBD5E1
+  TitleBackgroundColor #1C2A59
+  TitleFontColor #FFFFFF
+}
+
+|Administrador institucional|
+start
+:Abrir «Administración» →\n«Auditoría de Bitácoras»;
+note left #FFF2CB
+  **Tutor académico (previsto)**
+  Consulta solo sesiones asignadas.
+  El sistema valida su ámbito [E002].
+  Esta consulta termina sin visado.
+end note
+|Sistema Web P2P|
+if (¿Sesión administrativa vigente?) then (No)
+  :Restringir el acceso [E002];
+  stop
+endif
+|Administrador institucional|
+(F)
+:Seleccionar filtro de estado;
+|Sistema Web P2P|
+if (¿Consulta recibida?) then (No)
+  :Mostrar fallo de consulta [E001];
+  (B)
+  detach
+endif
+if (¿Filtro sin resultados?) then (Sí)
+  :Mostrar aviso y conservar filtros [A001];
+  (B)
+  detach
+endif
+:Mostrar identificador, mentor, horas,\nestado y acciones;
+|Administrador institucional|
+:Abrir «Ver Detalle Pedagógico»;
+|Sistema Web P2P|
+:Mostrar temas cubiertos y observaciones;
+|Administrador institucional|
+:Cerrar el detalle y volver a la bandeja;
+if (¿Solo desea consultar?) then (Sí)
+  :Terminar revisión sin cambiar horas [A003];
+else (No)
+  if (¿La bitácora es conforme?) then (Sí)
+    :Pulsar «Aprobar y Visar Horas»;
+    (P)
+    detach
+  else (Requiere revisión)
+    :Abrir «Observar Bitácora» [A002];
+    (M)
+    :Escribir o corregir el motivo;
+    |Sistema Web P2P|
+    :Mostrar contador de caracteres útiles\nCon menos de 15, no habilitar confirmar [E003];
+    |Administrador institucional|
+    if (¿Confirma con un motivo válido?) then (Sí)
+      (O)
+      detach
+    elseif (¿Desea corregirlo?) then (Sí)
+      (M)
+      detach
+    else (Cancela)
+      :Cerrar ventana sin registrar observación;
+    endif
+  endif
+endif
+(B)
+detach
+
+|Sistema Web P2P|
+(P)
+if (¿Visado aceptado?) then (Sí)
+  :Actualizar estado y horas acreditadas;
+else (No)
+  :Mostrar error sin confirmar el visado [E001];
+endif
+(B)
+detach
+
+(O)
+if (¿Observación registrada?) then (Sí)
+  :Cerrar ventana y actualizar a «Observada»;
+else (No)
+  :Mostrar error [E001];
+  (M)
+  detach
+endif
+(B)
+detach
+
+|Administrador institucional|
+(B)
+if (¿Cambia filtro o revisa otra bitácora?) then (Sí)
+  (F)
+  detach
+endif
+stop
+legend bottom
+  <back:#FFF2CB>  </back> Propuesta: el Tutor no tiene una ruta de consulta acreditada.
+  F: filtro · B: bandeja · M: motivo · P: visado · O: observación
+endlegend
+@enduml

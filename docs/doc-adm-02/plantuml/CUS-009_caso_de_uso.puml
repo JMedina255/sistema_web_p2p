@@ -1,0 +1,41 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-009_caso_de_uso.puml
+left to right direction
+title CUS-009 — Consultar analítica institucional de mentorías\nCaso de uso · DOC-ADM-02 · Alcance parcial o validación pendiente
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-009 — Consultar analítica\ninstitucional de mentorías" as UC #EBF3FB
+  usecase "Consultar monitoreo de quórum" as m #EBF3FB
+  usecase "Consultar indicadores\nagregados" as p #FFF2CB
+  usecase "CUS-011 · Exportar reporte" as r #FFF2CB
+}
+a -- UC
+a -- m
+m ..> UC : alcance disponible
+p ..> UC : alcance previsto
+r ..> p : usa indicadores definidos
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Sin sesiones
+  A002 · Consulta específica
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Fallo de consulta
+  E002 · Acceso no autorizado
+  E003 · Indicador no definido
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

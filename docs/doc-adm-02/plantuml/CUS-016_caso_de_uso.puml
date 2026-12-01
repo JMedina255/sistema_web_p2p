@@ -1,0 +1,42 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-016_caso_de_uso.puml
+left to right direction
+title CUS-016 — Gestionar auditoría de eventos de seguridad\nCaso de uso · DOC-ADM-02 · Escenario propuesto
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+actor "Responsable de seguridad\n(previsto)" as r
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-016 — Gestionar auditoría de\neventos de seguridad" as UC #FFF2CB
+  usecase "Filtrar eventos autorizados" as f #FFF2CB
+  usecase "Consultar detalle del evento" as d #FFF2CB
+  usecase "A001 · Consultar\nconsentimiento" as c #FFF2CB
+}
+a -- UC
+r -- UC
+UC ..> f : <<include>>
+d ..> f : <<extend>>\n[Evento seleccionado]
+c ..> d : <<extend>>\n[Evento de consentimiento]
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Consulta de consentimiento
+  A002 · Sin resultados
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Acceso no autorizado
+  E002 · Registros no disponibles
+  E003 · Filtro inválido
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

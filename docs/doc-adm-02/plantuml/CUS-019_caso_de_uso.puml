@@ -1,0 +1,49 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-019_caso_de_uso.puml
+left to right direction
+title CUS-019 — Consultar bitácoras de mentoría por tutor\nCaso de uso · DOC-ADM-02 · Alcance parcial o validación pendiente
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+actor "Tutor académico\n(previsto)" as t
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-019 — Consultar bitácoras de\nmentoría por tutor" as UC #EBF3FB
+  usecase "Consultar y filtrar bitácoras" as q #EBF3FB
+  usecase "Consultar detalle pedagógico" as d #EBF3FB
+  usecase "Visar horas" as v #EBF3FB
+  usecase "A002 · Observar bitácora" as o #EBF3FB
+  usecase "Registrar motivo" as m #EBF3FB
+  usecase "Consulta acotada de Tutor" as tp #FFF2CB
+}
+a -- UC
+t -- tp
+UC ..> q : <<include>>
+d ..> q : <<extend>>\n[Registro seleccionado]
+v ..> q : <<extend>>\n[Administrador y registro conforme]
+o ..> q : <<extend>>\n[Administrador y discrepancia]
+o ..> m : <<include>>
+tp ..> UC : alcance previsto
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Sin bitácoras
+  A002 · Observar bitácora
+  A003 · Consulta sin visado
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Fallo de consulta o visado
+  E002 · Acceso o alcance no permitido
+  E003 · Observación sin motivo
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

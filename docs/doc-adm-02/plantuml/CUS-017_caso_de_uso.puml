@@ -1,0 +1,54 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-017_caso_de_uso.puml
+left to right direction
+title CUS-017 — Configurar ambientes físicos y virtuales\nCaso de uso · DOC-ADM-02 · Alcance parcial o validación pendiente
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+actor "Estudiante Mentor" as m
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-017 — Configurar ambientes\nfísicos y virtuales" as UC #EBF3FB
+  usecase "Importar cronograma físico" as i #EBF3FB
+  usecase "Validar archivo" as v #EBF3FB
+  usecase "Consultar franjas libres" as f #EBF3FB
+  usecase "A002 · Filtrar por aula o día" as ff #EBF3FB
+  usecase "CUS-006 · Registrar oferta" as o #EBF3FB
+  usecase "A003 · Indicar enlace virtual" as pv #EBF3FB
+  usecase "Administrar proveedores\nvirtuales" as p #FFF2CB
+}
+a -- UC
+a -- i
+a -- f
+m -- o
+UC ..> i : gestión de horarios
+UC ..> f : consulta de horarios
+i ..> v : <<include>>
+ff ..> f : <<extend>>\n[Filtro aplicado]
+o ..> f : consulta disponibilidad física
+pv ..> o : <<extend>>\n[Modalidad virtual]
+p ..> UC : alcance previsto
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Cancelar archivo
+  A002 · Filtrar franjas
+  A003 · Consultar infraestructura virtual
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Archivo no admitido
+  E002 · Procesamiento fallido
+  E003 · Consulta fallida
+  E004 · Sin autorización
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

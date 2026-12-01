@@ -1,0 +1,40 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-010_caso_de_uso.puml
+left to right direction
+title CUS-010 — Gestionar asignación de roles de usuario\nCaso de uso · DOC-ADM-02 · Flujo identificado
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-010 — Gestionar asignación de\nroles de usuario" as UC #EBF3FB
+  usecase "Consultar roles del estudiante" as q #EBF3FB
+  usecase "Promover a Mentor" as p #EBF3FB
+  usecase "A001 · Revocar rol Mentor" as r #EBF3FB
+  usecase "Comprobar ciclo académico" as v #EBF3FB
+}
+a -- UC
+UC ..> q : <<include>>
+p ..> UC : <<extend>>\n[Expediente sin rol Mentor]
+r ..> UC : <<extend>>\n[Expediente con rol Mentor]
+p ..> v : <<include>>
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Revocación del rol Mentor
+  A002 · Consulta sin modificación
+  A003 · Consulta de otro estudiante
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Acceso no autorizado
+  E002 · Correo no admitido
+  E003 · Ciclo inferior a VII
+  E004 · Fallo de consulta o modificación
+end note
+@enduml

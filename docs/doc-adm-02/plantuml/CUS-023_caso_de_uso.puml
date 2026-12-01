@@ -1,0 +1,47 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-023_caso_de_uso.puml
+left to right direction
+title CUS-023 — Evaluar quórum y ejecutar corte automático (T-24h)\nCaso de uso · DOC-ADM-02 · Alcance parcial o validación pendiente
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+actor "Estudiante Mentor" as t
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-023 — Evaluar quórum y\nejecutar corte automático (T-24h)" as UC #EBF3FB
+  usecase "Contar ratificaciones y\ncalcular mínimo" as c #EBF3FB
+  usecase "A002 · Resolver contingencia" as r #EBF3FB
+  usecase "A003 · Supervisar quórum" as m #EBF3FB
+  usecase "Validar la decisión del mentor" as v #EBF3FB
+  usecase "Evaluación programada\n(proceso del sistema)" as corte #EBF3FB
+}
+UC ..> c : <<include>>
+t -- r
+a -- m
+r ..> v : <<include>>
+r ..> UC : resultado requerido\n[Quórum insuficiente]
+m ..> UC : consulta estado
+corte ..> UC : inicia en el entorno habilitado
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Sesión ya evaluada
+  A002 · Quórum insuficiente
+  A003 · Supervisar sin modificar
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Evaluación no procedente
+  E002 · Fallo de evaluación
+  E003 · Contingencia inválida
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml
