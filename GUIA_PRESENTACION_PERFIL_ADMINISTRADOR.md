@@ -130,18 +130,20 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 |---|---|
 | **Fase 1: Solicitud del código de verificación** | |
 | **1.** El usuario accede al Sistema Web P2P y selecciona «Iniciar sesión». | |
-| | **2.** Muestra «Iniciar Sesión Institucional» con el campo «Correo Electrónico Institucional UPT» y «Continuar con Código OTP». Cuando la configuración permite autenticación federada, ofrece «Continuar con Google» (A001). |
+| | **2.** Presenta «Iniciar Sesión Institucional» y el campo «Correo Electrónico Institucional UPT». Debajo indica @virtual.upt.pe para alumnos y @upt.pe para docentes y directivos. «Continuar con Código OTP →» está inactivo con el campo vacío. Si se carga el acceso de Google, aparece «Continuar con Google» y el separador «O con código OTP por correo» (A001). |
 | **3.** El usuario ingresa una dirección institucional y presiona «Continuar con Código OTP →». | |
-| | **4.** Comprueba el correo institucional. Si la solicitud se acepta, envía por correo un código de seis dígitos válido por cinco minutos. Muestra «Destino de verificación», «Código de 6 dígitos», contador de expiración, «Verificar y Acceder», contador de reenvío, «Cambiar correo» y «Cancelar». Para reenvío, A002. Para cambiar correo o salir, A004. Para rechazos, E001, E002 o E006. |
+| | **4.** Comprueba el correo y muestra «Enviando código OTP...» mientras solicita el envío. Si lo acepta, presenta el aviso de envío y «Destino de verificación» con el correo utilizado. Muestra «Código de 6 dígitos», el contador «Expira en», «Cambiar correo», «Verificar y Acceder», reenvío y «Cancelar». El código dura cinco minutos con la configuración de referencia. Para reemisión, A002. Para cambiar correo o salir, A004. Para rechazos, E001, E002 o E006. |
 | **Fase 2: Verificación del código temporal** | |
-| **5.** El usuario escribe los seis dígitos recibidos y presiona «Verificar y Acceder». | |
-| | **6.** Muestra «Verificando...» mientras valida el código. Ante error indica el motivo o los intentos restantes según la respuesta (E003–E005). Con identidad válida comprueba el consentimiento. Si ya está vigente, sigue A003. |
+| **5.** El usuario introduce los seis números del mensaje, incluidos los ceros iniciales. Cuando «Verificar y Acceder» se habilita, lo pulsa. | |
+| | **6.** El campo admite hasta seis números. «Verificar y Acceder» permanece inactivo si faltan dígitos, el plazo vence o hay una operación en curso. Durante la comprobación cambia a «Verificando...». Si el código es incorrecto, está vencido o el desafío queda bloqueado, E003–E005. Con identidad verificada, comprueba el consentimiento vigente (A003). |
 | **Fase 3: Consentimiento informado** | |
-| | **7.** Si no existe consentimiento vigente, el sistema muestra la ventana «Consentimiento Informado Digital», la referencia «Protección de Datos Personales · Ley N° 29733», el estado «⚠️ PENDIENTE DE FIRMA», la política de tratamiento de datos, una casilla de aceptación expresa y los botones «🚫 Rechazar y Salir» y «✓ Aceptar y Continuar». El botón de aceptación permanece inactivo hasta marcar la casilla. |
+| | **7.** Si el consentimiento no está vigente, abre «Consentimiento Informado Digital» con el estado «PENDIENTE DE FIRMA». La política, en un área desplazable, explica el tratamiento de los datos. Debajo aparecen la casilla de aceptación expresa con la versión del texto, «Rechazar y Salir» y «Aceptar y Continuar». La aceptación permanece inactiva hasta marcar la casilla. |
 | **8.** El usuario marca la casilla y presiona «✓ Aceptar y Continuar». Si decide no aceptar, continúa en E007. | |
-| | **9.** El sistema registra la aceptación con su versión y fecha. Si no puede completar la operación, continúa en E008. |
+| | **9.** «Aceptar y Continuar» cambia a «Registrando...» y ambas acciones quedan inactivas durante el envío. Si se registra la aceptación, queda asociada a la versión y fecha, y la navegación puede continuar. Si falla el registro, E008. |
 | **Fase 4: Acceso al panel del rol** | |
-| | **10.** Abre «Administración» para el Administrador, «Mis sesiones» para el Mentor o «Explorar mentorías» para el Mentoreado. El encabezado muestra correo, rol, «Consentimiento OK» y «Cerrar Sesión» (A005). La vigencia máxima documentada de la sesión es de ocho horas. |
+| | **10.** Abre «Administración» para el Administrador, «Mis sesiones» para el Mentor o «Explorar mentorías» para el Mentoreado. En el encabezado aparecen el correo de la sesión, el rol y «Consentimiento OK». «Cerrar Sesión» devuelve al acceso (A005). La vigencia máxima documentada de la sesión es de ocho horas. |
+
+**Referencia visual:** [pantalla de autenticación institucional](docs/revision_srs/CUS-001/evidencias/02_interfaz_autenticacion.png). La captura sirve para ubicar los controles, sin acreditar el envío real de correo ni el acceso con Google.
 
 ##### 7.3. Flujos alternativos
 
@@ -151,8 +153,10 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **A001-1.** El usuario selecciona el botón oficial de Google y elige una cuenta. | |
-| | **A001-2.** Google solicita o confirma la identidad. El Sistema Web P2P acepta únicamente cuentas verificadas de los dominios institucionales y, si la validación concluye correctamente, continúa en el Paso 7 o en A003 según el estado del consentimiento. Si la cuenta no es institucional, continúa en E001. **La operación completa con una cuenta real institucional permanece pendiente de validación manual en el entorno autorizado.** |
+| **A001-1.** El usuario pulsa «Continuar con Google» en la pantalla de inicio institucional. |  |
+|  | **A001-2.** Google presenta su selector de cuenta o solicita la autenticación. La selección depende de las cuentas disponibles en el navegador. |
+| **A001-3.** El usuario selecciona o autentica su cuenta institucional. |  |
+|  | **A001-4.** El Sistema Web P2P comprueba la identidad verificada y el dominio. Si son válidos, abre el consentimiento del paso 7 o continúa por A003. Si el dominio no corresponde, E001. Si falla la comunicación o la validación con Google, E008. La autenticación completa con una cuenta institucional real queda pendiente de verificar. |
 
 **Desenlace:** Retoma en 7 si la identidad es válida. Si Google rechaza la cuenta o la autorización, permanece en el acceso y puede elegir otra cuenta o usar el correo.
 
@@ -162,8 +166,8 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **A002-1.** El sistema habilita «🔄 Reenviar nuevo código» cuando termina la espera de 60 segundos o cuando el código expira. |
-| **A002-2.** El usuario presiona «🔄 Reenviar nuevo código». | |
+| | **A002-1.** Bajo «Verificar y Acceder» muestra «Reenviar código en …s» durante la espera de referencia de 60 segundos. Cuando se habilita el control, el texto pasa a «Reenviar nuevo código». |
+| **A002-2.** El usuario mantiene a la vista el «Destino de verificación» y pulsa «Reenviar nuevo código». | |
 | | **A002-3.** El sistema invalida el código anterior, genera y envía uno nuevo, reinicia la vigencia a cinco minutos y restablece la espera de reenvío. Si la solicitud excede los límites permitidos, continúa en E006. |
 
 **Desenlace:** El código anterior deja de ser válido. Vuelve al paso 5 con el nuevo código. Si el reenvío falla, sigue E002 o E006 según el mensaje.
@@ -174,7 +178,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **A003-1.** El sistema omite la ventana de consentimiento y continúa en el Paso 10 del Flujo Normal. |
+| | **A003-1.** Si la aceptación vigente satisface el requisito, conserva la constancia anterior y abre el panel del paso 10 sin solicitar otra firma. |
 
 **Desenlace:** Salta la solicitud de consentimiento y continúa en el panel del rol, paso 10.
 
@@ -185,7 +189,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A004-1.** El usuario presiona «Cambiar correo» o «Cancelar». | |
-| | **A004-2.** El sistema descarta el formulario de verificación visible, limpia el código escrito y vuelve a la pantalla de ingreso de correo. |
+| | **A004-2.** Vuelve al campo de correo y borra el código y los contadores visibles. «Cambiar correo» permite corregir la dirección; «Cancelar» permite abandonar o iniciar otra solicitud desde la pantalla de acceso. |
 
 **Desenlace:** Vuelve al paso 2. Si abandona la verificación, el caso termina sin acceso.
 
@@ -196,7 +200,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A005-1.** El usuario presiona «Cerrar Sesión». | |
-| | **A005-2.** El sistema elimina la sesión activa del navegador, restablece el rol visible y retorna a «Iniciar Sesión Institucional». |
+| | **A005-2.** Retira la identificación y los controles del rol del encabezado, restablece la vista de visitante y muestra «Iniciar Sesión Institucional». |
 
 **Desenlace:** Termina la sesión visible y vuelve a «Iniciar sesión».
 
@@ -208,7 +212,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E001-1.** El sistema no solicita el envío del código y muestra el motivo. Para un dominio ajeno presenta: «Acceso restringido: Solo se permiten correos institucionales con dominio @virtual.upt.pe o @upt.pe.». |
+| | **E001-1.** Para dominio ajeno muestra «Acceso restringido: Solo se permiten correos institucionales con dominio @virtual.upt.pe o @upt.pe.» y conserva la pantalla de correo. La vía de Google tampoco abre el panel cuando falla la comprobación institucional. |
 | **E001-2.** El usuario corrige la dirección y vuelve a presionar «Continuar con Código OTP →». | |
 | | **E001-3.** El sistema retoma el Paso 4 del Flujo Normal. |
 
@@ -220,7 +224,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E002-1.** El sistema informa que no fue posible generar o enviar el código. No presenta la solicitud como completada y permite reintentar cuando el servicio esté disponible. |
+| | **E002-1.** Muestra el error de envío o generación y deja el control disponible al terminar la solicitud. Si falla la solicitud inicial, conserva el campo de correo; si falla el reenvío, conserva la pantalla del desafío. |
 
 **Desenlace:** Permanece en la pantalla desde la que se solicitó el código. Reintenta desde el paso 3 o A002 cuando corresponda.
 
@@ -230,7 +234,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E003-1.** El sistema muestra que el código es incorrecto e indica cuántos intentos quedan antes de bloquear ese desafío. |
+| | **E003-1.** Presenta el aviso de código incorrecto con los intentos restantes cuando la respuesta los indica. Si el código sigue vigente y el desafío está activo, permanece en la pantalla de verificación. |
 | **E003-2.** El usuario corrige el código y vuelve a presionar «Verificar y Acceder». | |
 | | **E003-3.** El sistema retoma el Paso 6 del Flujo Normal. |
 
@@ -242,7 +246,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E004-1.** El contador llega a «⏳ Expira en: 00:00», el campo y «Verificar y Acceder» quedan inactivos, y el sistema informa: «El código OTP ha expirado (5 minutos). Por favor solicita un nuevo código.». Se habilita el reenvío. |
+| | **E004-1.** Al llegar «Expira en» a 00:00 inhabilita el campo y «Verificar y Acceder». Presenta «El código OTP ha expirado (5 minutos). Por favor solicita un nuevo código.». El usuario puede solicitar otro código cuando el reenvío está habilitado o volver al campo de correo. |
 | **E004-2.** El usuario solicita un nuevo código. | |
 | | **E004-3.** El sistema continúa en A002. |
 
@@ -254,7 +258,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E005-1.** El sistema bloquea de forma definitiva ese desafío e informa que se alcanzó el máximo de cinco intentos. Para continuar, el usuario debe volver al ingreso de correo y solicitar un código nuevo. |
+| | **E005-1.** El aviso indica que se alcanzó el máximo de cinco intentos con la configuración de referencia. El bloqueo se aplica a ese desafío y volver a introducir sus seis dígitos no permite acceder. Se requiere un desafío nuevo. |
 
 **Desenlace:** El desafío bloqueado no se puede verificar. Solicita uno nuevo cuando se habilite el reenvío o vuelve al acceso.
 
@@ -264,7 +268,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E006-1.** El sistema rechaza temporalmente la solicitud e indica el tiempo de espera o que se realizaron demasiadas solicitudes. |
+| | **E006-1.** Presenta el motivo del rechazo temporal. En la pantalla de verificación, el contador de reenvío muestra cuánto falta para que el control vuelva a estar disponible. |
 | **E006-2.** El usuario espera el periodo indicado y vuelve a solicitar el código. | |
 | | **E006-3.** El sistema retoma el Paso 4 o A002, según corresponda. |
 
@@ -276,10 +280,10 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **E007-1.** El usuario rechaza el tratamiento de datos. | |
-| | **E007-2.** El sistema registra el rechazo cuando corresponde, cierra la sesión y retorna al acceso. No habilita las funciones protegidas. |
+| **E007-1.** Sin marcar la conformidad, o antes de aceptar, el usuario pulsa «Rechazar y Salir» en la ventana de consentimiento. | |
+| | **E007-2.** Mientras registra el rechazo, mantiene los controles de la ventana inactivos. Si termina, cierra la sesión y retorna a «Iniciar Sesión Institucional». Si falla el registro, muestra el error en la ventana y sigue E008. |
 
-**Desenlace:** Termina en el acceso sin una sesión institucional activa.
+**Desenlace:** Si se registra el rechazo, vuelve al acceso sin una sesión institucional activa. Ante fallo, queda en la ventana de consentimiento (E008).
 
 ###### E008: Fallo de comunicación o servicio no disponible
 * **Paso origen:** 4, 6, A001, A002 o 8.
@@ -287,7 +291,7 @@ Las fichas conservan la identificación del catálogo. La narrativa describe la 
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| | **E008-1.** El sistema muestra el error disponible sin presentar la operación como completada. |
+| | **E008-1.** Si falla la solicitud, la verificación o Google, muestra el aviso en la pantalla de autenticación correspondiente. Si falla el registro de consentimiento, muestra el motivo en la propia ventana. El fallo no abre el panel protegido. |
 | **E008-2.** El usuario comprueba su conexión y reintenta la acción. | |
 | | **E008-3.** Si el servicio se restablece, el sistema retoma el paso correspondiente. |
 
@@ -360,20 +364,22 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Acceso y consulta** |  |
 | **1.** Selecciona «Administración». |  |
-|  | **2.** Muestra «Panel de Administración y Supervisión EPIS», correo del administrador y pestañas «Gestión de Roles», «Monitoreo de Quórum», «Auditoría de Bitácoras», «Catálogo Curricular (RF05)», «Cronograma de Aulas (RF10)» y «Salud del Sistema». Si no hay autorización, E001. |
+|  | **2.** Abre «Panel de Administración y Supervisión EPIS» e identifica la sesión administrativa. Presenta «Gestión de Roles», «Monitoreo de Quórum», «Auditoría de Bitácoras», «Catálogo Curricular (RF05)», «Cronograma de Aulas (RF10)» y «Salud del Sistema». Cuando la cuenta carece de autorización, E001. |
 | **3.** Selecciona «Gestión de Roles». |  |
-|  | **4.** Muestra «Asignación y Validación de Mérito de Mentores», la indicación de ciclo VII o superior, el campo de correo y «Buscar Estudiante». |
-| **5.** Ingresa el correo y presiona «🔍 Buscar Estudiante» o Enter. |  |
-|  | **6.** Comprueba el campo y muestra «Consultando...» si admite la búsqueda. El validador de esta pantalla rechaza actualmente direcciones con dominio @virtual.upt.pe, aunque son válidas para iniciar sesión (E002). Si falla la consulta, E004. |
-| **7.** Revisa el expediente. |  |
-|  | **8.** Presenta «Expediente Institucional», el correo consultado y los distintivos disponibles. Si figura MENTOR ofrece «Revocar Rol de Mentor» (A001). En los demás casos ofrece «Promover a Mentor (Verificar Mérito Académico)». El Administrador puede limitarse a la consulta (A002). |
+|  | **4.** Resalta «Gestión de Roles». En «Asignación y Validación de Mérito de Mentores» indica el requisito de ciclo VII o superior y presenta un campo de correo con ejemplo de dominio @upt.pe. «Buscar Estudiante» inicia la consulta. Los accesos rápidos de prueba solo aparecen en desarrollo. |
+| **5.** El Administrador escribe el correo de la cuenta que desea consultar. Pulsa «Buscar Estudiante» o presiona Enter desde el campo. |  |
+|  | **6.** Si el campo pasa la comprobación inicial, cambia el botón a «Consultando...» y lo deshabilita mientras recibe la respuesta. El buscador actual rechaza @virtual.upt.pe, aunque el inicio de sesión admite ese dominio. Ante campo no admitido, E002. Ante fallo de consulta, E004. |
+| **7.** El Administrador espera a que termine la consulta antes de decidir si necesita cambiar un rol. |  |
+|  | **8.** Muestra «Expediente Institucional» con el correo consultado y los distintivos de rol devueltos, como MENTOREADO, MENTOR o ADMINISTRADOR. Si figura MENTOR aparece «Revocar Rol de Mentor» (A001); en caso contrario aparece «Promover a Mentor (Verificar Mérito Académico)». Puede consultar y salir sin modificar (A002). |
 | **Fase 2: Promoción y confirmación** |  |
 | **9.** Presiona «⭐ Promover a Mentor (Verificar Mérito Académico)». |  |
-|  | **10.** Procesa la promoción directamente, deshabilita la acción durante el envío y comprueba permiso administrativo y ciclo VII o superior (E001/E003). La pantalla no solicita notas ni adjuntos. |
+|  | **10.** Deshabilita temporalmente la búsqueda y la acción de cambio mientras procesa la solicitud. Comprueba autorización y ciclo VII o superior (E001/E003). El clic inicia la operación de inmediato, sin confirmación adicional ni campos para notas o adjuntos. |
 | **11.** Espera la respuesta. |  |
-|  | **12.** Muestra el mensaje devuelto para la promoción y actualiza los distintivos del expediente. Si se asigna Mentor, pasa a ofrecer «Revocar Rol de Mentor». Si falla, muestra el error en el panel (E004). |
+|  | **12.** Si la promoción se acepta, muestra «Rol de Mentor asignado exitosamente tras verificar mérito académico (RN-03).», actualiza los distintivos de la ficha y ofrece «Revocar Rol de Mentor». Si falla, conserva la ficha con el error de E004. |
 | **13.** Verifica los roles y decide finalizar o consultar otro correo. |  |
-|  | **14.** Mantiene el expediente y permite una nueva búsqueda (A003). |
+|  | **14.** Conserva la ficha del correo consultado y vuelve a habilitar las acciones. El mismo campo permite escribir otro correo para repetir la consulta (A003). |
+
+**Referencia visual:** [gestión de roles tras una promoción de prueba](docs/qa/evidencias/15_admin_usuarios_roles.png).
 
 ##### 7.3. Flujos alternativos
 
@@ -385,7 +391,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Presiona «🚫 Revocar Rol de Mentor». |  |
-|  | **A001-2.** Comprueba autorización, procesa el retiro y muestra «Rol de Mentor revocado exitosamente.»; actualiza los distintivos y ofrece nuevamente la promoción. Si falla, E004. |
+|  | **A001-2.** Deshabilita temporalmente la acción, comprueba el permiso administrativo y procesa el retiro. Si se acepta, muestra «Rol de Mentor revocado exitosamente.», retira MENTOR de la ficha y vuelve a mostrar «Promover a Mentor (Verificar Mérito Académico)». Si falla, E004. |
 | **A001-3.** Verifica el expediente actualizado. |  |
 
 **Desenlace:** Actualiza los distintivos sin Mentor y vuelve al expediente, paso 8. Si falla, sigue E004.
@@ -398,7 +404,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Revisa los distintivos sin presionar las acciones de cambio. |  |
-|  | **A002-2.** Mantiene los roles sin cambios. |
+|  | **A002-2.** La ficha mantiene el correo y los distintivos. Abrir el expediente por sí solo no cambia los roles ni acredita la verificación de notas. |
 | **A002-3.** Finaliza o busca otro correo. |  |
 
 **Desenlace:** El expediente permanece visible con sus distintivos. Puede terminar o buscar otro correo por A003.
@@ -411,7 +417,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A003-1.** Sustituye el correo y busca nuevamente. |  |
-|  | **A003-2.** Retira el aviso anterior al iniciar una consulta válida y sustituye el expediente al recibir la respuesta. |
+|  | **A003-2.** Al admitir otro correo, retira el aviso anterior y muestra «Consultando...». Al terminar reemplaza correo y distintivos por los de la nueva consulta. Si falla, E004. |
 | **A003-3.** Retorna a la revisión del expediente. |  |
 
 **Desenlace:** Vuelve al paso 5 usando el mismo campo de búsqueda.
@@ -425,7 +431,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Restringe la interfaz y rechaza cambios no autorizados. |
+|  | **E001-1.** Con una sesión sin privilegios, «Administración» no está disponible para el perfil. Si la solicitud de promoción o revocación llega sin autorización, rechaza el cambio. |
 | **E001-2.** Inicia sesión con una cuenta autorizada. |  |
 
 **Desenlace:** Se rechaza el acceso o la operación protegida. Termina ese intento y vuelve al paso 1 si dispone de una cuenta autorizada.
@@ -437,7 +443,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Muestra «Ingrese un correo institucional válido con dominio @upt.pe.» sin realizar nueva consulta. |
+|  | **E002-1.** Muestra «Ingrese un correo institucional válido con dominio @upt.pe.» junto al buscador. No inicia una consulta nueva ni reemplaza la ficha por una del correo rechazado. |
 | **E002-2.** Corrige el correo y repite la búsqueda. |  |
 
 **Desenlace:** Conserva el campo de correo para corregirlo y volver al paso 5.
@@ -449,7 +455,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Rechaza la promoción y conserva los roles consultados. |
+|  | **E003-1.** Muestra el aviso de RN-03, que reserva la promoción para estudiantes de ciclos VII a X. La ficha conserva los distintivos previos y se vuelve a habilitar la acción al terminar. |
 | **E003-2.** Revisa el resultado o consulta otro estudiante. |  |
 
 **Desenlace:** Conserva el rol previo y vuelve al expediente, paso 8.
@@ -461,7 +467,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E004-1.** Muestra alerta roja; si falla la búsqueda, retira los roles anteriores; si falla el cambio, conserva la información presentada. |
+|  | **E004-1.** Muestra un aviso de error en «Gestión de Roles». Si falla la búsqueda, deja de mostrar los distintivos anteriores. Si falla el cambio, conserva la ficha y no muestra la confirmación de promoción o revocación. |
 | **E004-2.** Consulta de nuevo antes de repetir la operación. |  |
 
 **Desenlace:** Si falla la consulta, se retira el resultado y se vuelve al paso 5. Si falla un cambio, se muestra el error y se vuelve al expediente sin confirmar el cambio.
@@ -533,19 +539,19 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Inicio del corte** |  |
 | **1.** Alcanzado el corte T−24 h, el proceso previsto inicia la evaluación; el funcionamiento periódico en el entorno real está pendiente de comprobación. |  |
-|  | **2.** Selecciona las sesiones evaluables. Si la sesión ya se evaluó, A001. Si el corte aún no llega o el estado no admite evaluación, E001. |
+|  | **2.** Comprueba que la sesión siga en un estado que admite corte, que haya alcanzado su ventana y que no exista una evaluación registrada. Si ya fue evaluada, A001. Para una sesión anticipada o no evaluable, E001. |
 | **3.** Para cada sesión elegible, el proceso comprueba cuántas reservas se ratificaron antes del corte. |  |
-|  | **4.** Cuenta reservas ratificadas y aforo; calcula el mínimo a partir del porcentaje configurado. Referencia: 5 de 10 presencial y 10 de 20 virtual con 50 %. |
+|  | **4.** El mínimo corresponde al porcentaje configurado del aforo, redondeado hacia arriba. Con 50 %, el mínimo es 5 de 10 en presencial y 10 de 20 en virtual. En el cálculo se incluyen las reservas ratificadas; los inscritos pendientes se cuentan aparte en el monitor. |
 | **Fase 2: Resultado del quórum** |  |
 | **5.** Al comparar el número de ratificaciones con el mínimo, el proceso determina el estado de la sesión. |  |
-|  | **6.** Si se alcanza el mínimo, confirma la sesión y cancela las reservas provisionales no ratificadas con el estado correspondiente. Si no se alcanza, A002. |
+|  | **6.** Cuando se alcanza el mínimo, la sesión queda «Confirmada». Si no se alcanza, queda «Quórum insuficiente» (A002). En ambos resultados, el corte cancela las reservas provisionales que seguían sin ratificación. La decisión posterior del Mentor no sustituye ese paso. |
 | **7.** El proceso intenta registrar el nuevo estado y los efectos del corte. |  |
-|  | **8.** Conserva el resultado y evita volver a aplicar los cambios si se ejecuta nuevamente; si falla, E002. |
+|  | **8.** Registra la decisión y sus efectos para esa sesión. Una evaluación posterior conserva el resultado en lugar de repetir el cambio (A001). Si el proceso falla, E002. El panel se consulta por separado; no sirve para comprobar que el planificador esté activo. |
 | **Fase 3: Supervisión** |  |
 | **9.** El administrador abre «Administración» > «Monitoreo de Quórum». |  |
-|  | **10.** Muestra «Supervisión de Quórum y Sesiones EPIS». Las tarjetas presentan asignatura, código, tema, mentor, horario, modalidad o espacio, estado e inscritos, ratificados y mínimo. «Actualizar» vuelve a consultar esos datos (A003). |
+|  | **10.** Presenta «Supervisión de Quórum y Sesiones EPIS» y «Actualizar». Cada tarjeta encabeza con asignatura y código, seguida de modalidad, tema, mentor y «Horario» con el espacio asignado. Al otro lado muestra el estado y la línea «Inscritos · Ratificados · Mínimo», con el mínimo sobre el aforo y su porcentaje (A003). |
 | **11.** El mentor revisa «Mis sesiones» y el estado de sus ofertas. |  |
-|  | **12.** En «Mis sesiones» el mentor titular puede resolver el quórum insuficiente (A002). Si se rechaza la decisión o sus datos, E003. Cada estudiante consulta el resultado de su reserva en «Mis reservas». |
+|  | **12.** En «Mis sesiones», el Mentor titular ve la sesión con su estado y «Resolver Contingencia» si corresponde (A002). La decisión y su formulario pertenecen a esa vista. El estudiante consulta su propia reserva en «Mis reservas»; el Administrador vuelve al monitor para ver el estado. |
 
 ##### 7.3. Flujos alternativos
 
@@ -557,7 +563,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** El proceso vuelve a solicitar evaluación. |  |
-|  | **A001-2.** Conserva el resultado sin repetir cambios de estado. |
+|  | **A001-2.** Conserva el estado ya evaluado, sin volver a cancelar reservas ni aplicar el corte. Una nueva lectura del monitor refleja el mismo resultado mientras no ocurra una operación posterior. |
 | **A001-3.** Continúa con otras sesiones. |  |
 
 **Desenlace:** Se omite esta sesión y se continúa con otras sesiones evaluables.
@@ -570,9 +576,9 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** El Mentor titular abre «Mis sesiones», busca la sesión con quórum insuficiente y pulsa «Resolver Contingencia». |  |
-|  | **A002-2.** Abre «Resolución de Quórum Insuficiente» con el código y la asignatura de la sesión. Ofrece «Dictar de Todas Formas», «Reprogramar Sesión» y «Cancelar Sesión Definitivamente». |
-| **A002-3.** El Mentor elige una opción. Para reprogramar indica «Nueva Fecha y Hora». Para cancelar escribe la justificación académica. Pulsa «Confirmar Decisión». |  |
-|  | **A002-4.** Verifica la titularidad y las condiciones de la decisión. Para reprogramar exige más de 24 horas y disponibilidad del aula si es presencial. Si acepta, actualiza la sesión y los cupos según la opción. Si rechaza, mantiene la ventana con el error (E003). |
+|  | **A002-2.** Abre «Resolución de Quórum Insuficiente» con el código y la asignatura. Las tres opciones son «Dictar de Todas Formas» para continuar con quienes ratificaron, «Reprogramar Sesión» para elegir otro horario y «Cancelar Sesión Definitivamente». «Cancelar» o × permiten cerrar la ventana. |
+| **A002-3.** El Mentor selecciona una opción. Reprogramar despliega «Nueva Fecha y Hora»; cancelar despliega «Motivo de Cancelación» y exige la justificación académica. Después pulsa «Confirmar Decisión». |  |
+|  | **A002-4.** Deshabilita las acciones de envío mientras verifica la decisión. Para reprogramar exige más de 24 horas y un espacio libre si es presencial; para cancelar comprueba el motivo. Al aceptar, cierra la ventana y refresca la sesión; si falla, conserva la ventana y sigue E003. |
 
 **Desenlace:** Se registra «Quórum insuficiente». El mentor titular puede resolver desde «Mis sesiones». Si la decisión es inválida, sigue E003.
 
@@ -584,7 +590,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A003-1.** Pulsa «Actualizar». |  |
-|  | **A003-2.** Renueva indicadores y estados sin que esa consulta implique forzar una evaluación. |
+|  | **A003-2.** Muestra el aviso de carga y desactiva «Actualizar» mientras consulta. Después presenta las tarjetas con el estado y los conteos disponibles. Esta lectura deja intactas las sesiones y reservas. |
 | **A003-3.** Revisa resultados. |  |
 
 **Desenlace:** «Actualizar» repite la lectura del paso 10. Salir del panel termina la consulta.
@@ -598,7 +604,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** No debe cambiar una sesión fuera de las condiciones admitidas. |
+|  | **E001-1.** La evaluación no cambia el estado si aún no corresponde el corte o si la sesión no es evaluable. La tarjeta conserva el último estado registrado. |
 | **E001-2.** Consulta más tarde el estado correspondiente. |  |
 
 **Desenlace:** Omite esa sesión sin aplicar el corte. Se considera en otra ejecución solo si cambia su elegibilidad.
@@ -610,7 +616,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** No acredita un resultado exitoso; el proceso debe conservar coherencia y permitir recuperación. |
+|  | **E002-1.** Un fallo del proceso no constituye una evaluación confirmada. El monitor puede volver a consultar el último estado disponible; no muestra por sí solo un diagnóstico del planificador. |
 | **E002-2.** Verifica estado y registros antes de reejecutar. |  |
 
 **Desenlace:** Finaliza el intento sobre la sesión sin confirmar el resultado. Una ejecución posterior puede volver a evaluarla si sigue siendo elegible.
@@ -622,7 +628,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Rechaza la decisión y comunica el motivo. |
+|  | **E003-1.** Muestra el aviso dentro de «Resolución de Quórum Insuficiente». Por ejemplo, indica que la reprogramación exige una antelación mayor a 24 horas o que la cancelación requiere una justificación. Conserva la sesión y permite corregir la decisión. |
 | **E003-2.** Corrige la opción y revisa la sesión. |  |
 
 **Desenlace:** Mantiene el resultado de quórum y el mentor puede corregir su decisión en la misma ventana.
@@ -694,19 +700,21 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Consulta administrativa (disponible)** |  |
 | **1.** El administrador selecciona «Administración» > «Auditoría de Bitácoras». |  |
-|  | **2.** Abre «Bandeja de Auditoría de Bitácoras y Visado Institucional de Horas». La pantalla distingue las horas que ya se acreditan de las pendientes. El rol Tutor no tiene navegación acreditada (E002). |
-| **3.** Selecciona «Todas las Bitácoras», «Pendientes de Visado», «Horas Visadas y Acreditadas» u «Observadas para Corrección». |  |
-|  | **4.** Muestra identificador, mentor, horas declaradas y estado; ofrece «Ver Detalle Pedagógico» y las acciones que correspondan al registro. Si el filtro queda vacío, A001. Si falla la consulta, E001. |
+|  | **2.** Abre «Bandeja de Auditoría de Bitácoras y Visado Institucional de Horas». La explicación indica que solo el visado administrativo acredita horas para certificación. Presenta filtros por estado y, mientras consulta, «Cargando bitácoras pedagógicas...». El acceso acreditado es administrativo (E002). |
+| **3.** El Administrador cambia el conjunto visible con «Todas las Bitácoras», «Pendientes de Visado», «Horas Visadas y Acreditadas» u «Observadas para Corrección». |  |
+|  | **4.** La tabla muestra «Código / Sesión», «Mentor Titular», «Horas», «Estado» y «Acciones». La fila identifica la sesión, el correo del mentor y las horas declaradas con un decimal. El distintivo muestra «Horas Acreditadas», «Observada» o «Pendiente de Visado». «Ver Detalle Pedagógico» abre la ficha. «Aprobar y Visar Horas» solo aparece cuando la fila aún no está visada; «Observar Bitácora» abre la revisión. Para bandeja vacía, A001; para error, E001. |
 | **5.** El Administrador pulsa «Ver Detalle Pedagógico» en la fila que quiere examinar. |  |
-|  | **6.** Abre «Detalle de Bitácora Pedagógica» con el mentor, los temas cubiertos y las observaciones docentes. Puede cerrar el detalle y volver a la lista sin visar (A003). |
+|  | **6.** Abre «Detalle de Bitácora Pedagógica». Muestra «Mentor», lista de «Temas Cubiertos», «Nivel de Dificultad Percibido», «Observaciones Docentes» y el valor identificado como «Firma Criptográfica SHA-256». El cierre de la ventana devuelve a la lista filtrada (A003). |
 | **Fase 2: Revisión y visado administrativo (relacionado)** |  |
-| **7.** De vuelta en la tabla, pulsa «Aprobar y Visar Horas» en la bitácora conforme. Si requiere una corrección, selecciona «Observar Bitácora» (A002). |  |
-|  | **8.** Tras el visado aceptado, actualiza la fila y las horas acreditadas. Si falla, muestra el error y no confirma el visado (E001). |
+| **7.** Al volver a la fila, el Administrador pulsa «Aprobar y Visar Horas» si el contenido es conforme. Si necesita dejar un reparo, selecciona «Observar Bitácora» (A002). |  |
+|  | **8.** Mientras se tramita el cambio, deshabilita las acciones de visado y observación. Al aceptar el visado, reemplaza el estado por «Horas Acreditadas» y retira el botón «Aprobar y Visar Horas» de esa fila. Si falla, muestra el aviso en la bandeja y conserva el estado previo (E001). |
 | **9.** Consulta el resultado mediante el filtro correspondiente. |  |
-|  | **10.** En «Horas Visadas y Acreditadas» queda visible la bitácora aprobada. En «Observadas para Corrección» se consultan los registros que siguieron A002. |
+|  | **10.** «Horas Visadas y Acreditadas» permite comprobar la aprobación. Si se registra un reparo, «Observadas para Corrección» reúne la fila con el distintivo «Observada». El conteo de horas provisionales y visadas se consulta en «Mis constancias» con el perfil Mentor. |
 | **Fase 3: Consulta por tutor (propuesta)** |  |
 | **11.** Un tutor autorizado consulta las bitácoras de sus estudiantes o sesiones asignadas. |  |
-|  | **12.** Deberá mostrar únicamente las bitácoras de su ámbito y permitir consulta de detalle; no se presupone permiso de visado para el tutor. |
+|  | **12.** La propuesta limita la consulta del Tutor a las sesiones o estudiantes asignados. Su alcance previsto es la lectura del detalle pedagógico. La bandeja y las operaciones de visado aquí descritas corresponden al Administrador. |
+
+**Referencia visual:** [bandeja de bitácoras tras un visado de prueba](docs/qa/evidencias/16_admin_visado_bitacora.png).
 
 ##### 7.3. Flujos alternativos
 
@@ -717,8 +725,8 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **A001-1.** Cambia filtro. |  |
-|  | **A001-2.** Muestra «No se registraron bitácoras bajo el filtro seleccionado». |
+| **A001-1.** El Administrador aplica uno de los filtros de estado disponibles en la bandeja. |  |
+|  | **A001-2.** Conserva los cuatro filtros y muestra «No se registraron bitácoras bajo el filtro seleccionado». Las acciones por fila aparecen solo si el filtro devuelve registros. |
 | **A001-3.** Consulta otro conjunto. |  |
 
 **Desenlace:** La bandeja queda abierta y permite cambiar el filtro, paso 3.
@@ -730,11 +738,12 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **A002-1.** Pulsa «Observar Bitácora», escribe el motivo fundamentado y pulsa «Confirmar Observación». |  |
-|  | **A002-2.** Abre «Observar Bitácora Pedagógica» y muestra el contador de 15 caracteres mínimos. Si confirma con un motivo válido, actualiza el estado a «Observada». |
-| **A002-3.** Revisa bandeja de observadas. |  |
+| **A002-1.** Desde la fila que requiere revisión, el Administrador pulsa «Observar Bitácora». |  |
+|  | **A002-2.** Abre «Observar Bitácora Pedagógica» con un área de texto para el motivo, contador de caracteres, «Cancelar» y «Confirmar Observación». El botón de confirmación se habilita a partir de 15 caracteres útiles; los espacios de los extremos no cuentan (E003). |
+| **A002-3.** Escribe el reparo técnico y pulsa «Confirmar Observación». Antes del envío puede salir con «Cancelar» o Escape. |  |
+|  | **A002-4.** Durante el envío bloquea la confirmación. Si el reparo se registra, cierra la ventana y actualiza la fila a «Observada». Si falla, conserva la ventana y muestra el error en la bandeja (E001). |
 
-**Desenlace:** Al confirmar con un motivo válido, cierra la ventana y muestra el registro en «Observadas para Corrección». Si falta motivo, E003. «Cancelar» o Escape antes del envío conservan el estado.
+**Desenlace:** Vuelve a la bandeja. El filtro «Observadas para Corrección» permite localizar el resultado. Si se cierra antes de enviar, conserva el estado.
 
 ###### A003: Consulta sin visado
 
@@ -744,7 +753,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A003-1.** Abre y cierra el detalle. |  |
-|  | **A003-2.** No altera estado ni horas. |
+|  | **A003-2.** Al cerrar «Detalle de Bitácora Pedagógica», vuelve a mostrar la bandeja con el filtro vigente, la fila y sus horas intactas. |
 | **A003-3.** Retorna a tabla. |  |
 
 **Desenlace:** Cierra el detalle y vuelve a la lista filtrada, paso 4, con las horas y el estado intactos.
@@ -758,7 +767,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Muestra mensaje de error sin acreditar horas nuevas. |
+|  | **E001-1.** Si falla la consulta, muestra el aviso en la bandeja. Si falla el visado o la observación, muestra el error sin acreditar horas ni aplicar el nuevo estado. Las acciones vuelven a estar disponibles al terminar. |
 | **E001-2.** Revisa estado y reintenta si corresponde. |  |
 
 **Desenlace:** Conserva el contexto en la bandeja y muestra el error. Se puede repetir la consulta o la operación disponible sin darla por confirmada.
@@ -770,7 +779,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Restringe funciones administrativas; para tutor deberá verificarse su ámbito. |
+|  | **E002-1.** Una cuenta sin rol administrativo no tiene habilitada la bandeja de Administración. El acceso del Tutor permanece previsto y requeriría delimitar las sesiones consultables. |
 | **E002-2.** Solicita autorización institucional. |  |
 
 **Desenlace:** Termina el acceso fuera de alcance. La consulta de Tutor sigue prevista.
@@ -782,7 +791,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** No debe confirmar observación incompleta. |
+|  | **E003-1.** El contador indica los caracteres útiles del motivo. Con menos de 15, «Confirmar Observación» permanece inactivo y «Cancelar» permite abandonar la ventana. |
 | **E003-2.** Completa el motivo. |  |
 
 **Desenlace:** Con menos de 15 caracteres útiles, «Confirmar Observación» queda inactivo. Se puede completar el motivo o cancelar la ventana.
@@ -854,19 +863,19 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Consulta de horas** |  |
 | **1.** El Mentor selecciona «Mis constancias». El visado que hace el Administrador en CUS-019 alimenta el resumen de horas. |  |
-|  | **2.** Muestra «Acreditación y Constancias Oficiales de Mentoría», periodo académico y progreso hacia el umbral de acreditación. Si falla la consulta, E001. |
-| **3.** Revisa «Horas Acreditadas (Visadas por Dirección)» y «Horas en Revisión Provisional». |  |
-|  | **4.** Muestra ambos totales, la barra de avance y «ELEGIBLE PARA CERTIFICACIÓN» o la cantidad de horas visadas faltantes (A001). Las horas pendientes se consultan sin sumarlas a la acreditación (A003). |
+|  | **2.** Mientras consulta, informa que está calculando el cómputo de horas. Luego muestra «Acreditación y Constancias Oficiales de Mentoría» y la tarjeta «Avance hacia el Umbral de Acreditación (Regla RN-14)». La tarjeta presenta horas visadas frente al umbral, porcentaje, barra de avance y desglose de acreditadas y provisionales. Ante fallo de consulta, E001. |
+| **3.** El Mentor compara «Horas Acreditadas (Visadas por Dirección)» con «Horas en Revisión Provisional». Revisa si le faltan horas para emitir o si ya tiene constancia guardada. |  |
+|  | **4.** Indica «ELEGIBLE PARA CERTIFICACIÓN» o «FALTAN … HORAS VISADAS». Solo las acreditadas cuentan para el umbral de referencia de 20 horas (A001/A003). «Emitir Constancia Oficial» se habilita si es elegible y no hay constancia mostrada. Si la constancia del periodo ya está en el resumen, se muestran directamente sus acciones (A002). |
 | **Fase 2: Emisión** |  |
 | **5.** Si el periodo del resumen admite una emisión y es elegible, pulsa «Emitir Constancia Oficial». |  |
-|  | **6.** Muestra «Generando PDF Oficial y QR...» mientras verifica identidad, periodo y horas visadas. Si el mentor no cumple, E002. Si ya existe constancia para el periodo, A002. |
+|  | **6.** Reemplaza el texto del botón por «Generando PDF Oficial y QR...» y evita otro envío mientras procesa. Comprueba identidad, periodo y horas visadas. Si no cumple, E002. Si detecta una emisión previa para el periodo, A002. |
 | **7.** Espera la respuesta. |  |
-|  | **8.** Si se emite, presenta el folio y los datos de acreditación, con «Descargar Constancia en PDF» y «Verificar QR». Cuando la emisión es de demostración, muestra la condición DEMO. Intenta descargar el PDF y mantiene disponible la descarga manual. Si falla, E003. |
+|  | **8.** Presenta «CONSTANCIA EMITIDA», estado documental, folio, horas acreditadas y periodo lectivo. Ofrece «Descargar Constancia en PDF» y «Verificar QR». Si se emitió en modo de demostración, muestra «DEMO - FINES ACADÉMICOS» como marca de agua. Intenta descargar el PDF y conserva la acción manual. Ante fallo de emisión, E003. |
 | **Fase 3: Descarga y autenticidad** |  |
 | **9.** Pulsa «Descargar Constancia en PDF». |  |
-|  | **10.** Entrega el documento generado si está disponible y muestra el estado de descarga. Si falla, E003. |
+|  | **10.** Muestra «Descargando...» y deshabilita esa acción durante la descarga. Si la obtiene, entrega el PDF y presenta el aviso de descarga en la misma vista. Si no logra descargarlo, E003. |
 | **11.** Pulsa «Verificar QR». |  |
-|  | **12.** Abre «Verificación de Autenticidad Institucional» y presenta el resultado de la consulta por folio. Si es válido, muestra el titular y las horas; si falla la consulta, E003. |
+|  | **12.** Abre «Verificación de Autenticidad Institucional» y consulta el folio de la constancia mostrada, sin pedir que el usuario lo vuelva a escribir. Si lo reconoce, muestra «Folio», «Mentor Titular», «Horas Acreditadas», «Período Lectivo», «Estado Documental» y «Firma SHA-256». Si la consulta falla, E003. «Cerrar» vuelve a la constancia. |
 | **13.** Cierra la ventana de verificación. |  |
 |  | **14.** Retorna a la constancia sin modificar las horas ni emitir otro documento. |
 
@@ -880,7 +889,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Consulta las horas faltantes. |  |
-|  | **A001-2.** Muestra aviso pedagógico RN-14 y bloquea emisión; orienta al registro y visado de bitácoras. |
+|  | **A001-2.** Muestra «FALTAN … HORAS VISADAS» y el «Aviso Pedagógico RN-14». «Emitir Constancia Oficial» permanece inactivo hasta cumplir el umbral. El aviso recuerda el plazo de registro de bitácoras para su revisión. |
 | **A001-3.** Regresa a Mis sesiones o consulta más adelante. |  |
 
 **Desenlace:** Permanece en el resumen sin opción de emitir hasta acreditar las horas faltantes.
@@ -893,7 +902,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Consulta la constancia mostrada. |  |
-|  | **A002-2.** Ofrece descargar PDF y verificar QR sin necesidad de emitir otra. |
+|  | **A002-2.** Si el resumen trae una constancia del periodo, muestra «CONSTANCIA EMITIDA» con su folio y las opciones de descarga y verificación, en lugar del botón de emisión. Si se detecta una duplicidad al emitir, informa el rechazo. |
 | **A002-3.** Descarga o verifica. |  |
 
 **Desenlace:** Finaliza el intento de nueva emisión para el mismo periodo. Descarga o consulta si la constancia está accesible.
@@ -906,7 +915,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A003-1.** Consulta el desglose de horas. |  |
-|  | **A003-2.** Distingue las provisionales de las acreditadas. |
+|  | **A003-2.** El desglose mantiene dos valores y la barra solo utiliza horas visadas. Las horas provisionales se consultan allí; su revisión administrativa se realiza en la bandeja de CUS-019. |
 | **A003-3.** Consulta con Dirección según CUS-019. |  |
 
 **Desenlace:** Vuelve al resumen, paso 4. Las horas provisionales no se suman al umbral.
@@ -920,7 +929,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Informa el problema sin asegurar elegibilidad. |
+|  | **E001-1.** En «Mis constancias» muestra «Aviso de Validación» con el error de consulta. Sin un resumen válido, la acción de emisión permanece inactiva. |
 | **E001-2.** Reintenta la consulta. |  |
 
 **Desenlace:** Muestra el error de resumen. El mentor puede volver a abrir «Mis constancias».
@@ -932,7 +941,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Rechaza emisión o mantiene acción bloqueada. |
+|  | **E002-1.** Si la validación de identidad, periodo u horas no se supera, muestra el aviso y no acredita una nueva constancia. El botón vuelve a quedar disponible únicamente si los datos visibles todavía indican elegibilidad. |
 | **E002-2.** Regulariza las horas o sesión. |  |
 
 **Desenlace:** No acredita la emisión. Vuelve al resumen, paso 4, y revisa identidad, periodo o horas según el mensaje.
@@ -944,8 +953,8 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Muestra error o resultado no válido según operación. |
-| **E003-2.** Comprueba si existe constancia antes de volver a emitir. |  |
+|  | **E003-1.** Si falla la emisión, muestra «Aviso de Validación» sin presentar un folio nuevo. Si falla la descarga, conserva la constancia y muestra el error. Si se rechaza la consulta del folio, cierra la ventana de verificación y muestra el motivo en la pantalla de constancias. |
+| **E003-2.** Si la constancia sigue visible, repite «Descargar Constancia en PDF» o «Verificar QR» según el caso. Antes de repetir una emisión, comprueba si ya existe un folio. |  |
 
 **Desenlace:** Si falla la emisión, vuelve al resumen. Si falla la descarga o la consulta de folio, conserva la constancia y permite repetir esa misma operación.
 
@@ -1016,22 +1025,22 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Acceso a cronogramas** |  |
 | **1.** El administrador abre «Administración» > «Cronograma de Aulas (RF10)». |  |
-|  | **2.** Muestra el área «Cargar Archivo Oficial de Distribución Horaria» y solicita las franjas vigentes. La importación requiere el rol Administrador (E004); si falla la consulta de franjas, E003. |
+|  | **2.** Abre «Procesamiento de Cronogramas Institucionales (Parser de Horarios)». Presenta el área «Cargar Archivo Oficial de Distribución Horaria», los indicadores de franjas y recintos y «Disponibilidad de Aulas y Laboratorios Extraídos». Inicia la consulta de franjas vigentes. «Procesar Cronograma con Parser» queda inactivo hasta seleccionar un archivo. Para fallo de consulta, E003; sin permiso de importación, E004. |
 | **Fase 2: Carga de archivo** |  |
-| **3.** Arrastra el documento oficial al área indicada o hace clic para explorar. |  |
-|  | **4.** Muestra el nombre y el tamaño del archivo. Anuncia formatos XLSX, XLS y PDF y un máximo de 15 MB. El Administrador puede quitar la selección con «Cancelar» (A001). La admisión se comprueba al procesar. |
+| **3.** El Administrador arrastra un único archivo oficial al área de carga o pulsa el área para abrir el selector y elegirlo. |  |
+|  | **4.** Presenta el nombre y el tamaño del archivo seleccionado. El recuadro indica Excel (.xlsx, .xls), PDF (.pdf) y un máximo anunciado de 15 MB. Aparece «Cancelar» para retirar la selección (A001). Elegir el archivo aún no cambia las franjas. |
 | **5.** Revisa archivo y pulsa «Procesar Cronograma con Parser». |  |
-|  | **6.** Muestra «Procesando Cronograma con Parser...» e intenta validar y procesar el archivo. Para formato o tamaño rechazado, E001. Si no puede procesarlo, E002. |
+|  | **6.** El botón pasa a «Procesando Cronograma con Parser...» y no admite otro envío mientras trabaja. Comprueba el formato y tamaño (E001), lee el cronograma y obtiene las franjas. Si el archivo no puede procesarse, E002. |
 | **Fase 3: Consulta del resultado** |  |
 | **7.** Espera la confirmación. |  |
-|  | **8.** Confirma que se procesó el cronograma y muestra cuántas franjas libres identificó. Retira la selección y actualiza la tabla con el resultado; informa sobre reservas preservadas cuando está disponible. |
+|  | **8.** Muestra «¡Cronograma oficial procesado exitosamente por el Parser de Horarios!», el nombre del archivo y el total de franjas identificadas. Retira la selección, deshabilita de nuevo el botón de procesamiento y refresca los contadores «Bloques / Franjas Libres Detectadas» y «Recintos Físicos Únicos (Aulas / Labs)», junto con la tabla. |
 | **9.** Consulta la tabla de franjas libres. |  |
-|  | **10.** Presenta las aulas, día, inicio, fin y referencia del archivo cuando existe. Si falla la consulta, E003. |
-| **11.** Busca por aula o día, o selecciona filtros «Todas las Aulas» y «Todos los Días». |  |
-|  | **12.** Actualiza la vista de franjas; permite volver a consultar. Si no hay coincidencias, A002. |
+|  | **10.** «Disponibilidad de Aulas y Laboratorios Extraídos» muestra «Recinto / Aula», «Día», «Franja Horaria», «Estado» y «Trazabilidad». La franja presenta inicio y fin. La última columna indica fila de Excel, página de PDF o «Catálogo Oficial». El icono de actualización vuelve a consultar las franjas; mientras carga, muestra «Consultando disponibilidad de infraestructura física...» (E003). |
+| **11.** El Administrador escribe un recinto o día en «Buscar aula o día...», o restringe por aula o día en los selectores disponibles. «Todas las Aulas» y «Todos los Días» eliminan la restricción de cada selector. |  |
+|  | **12.** El texto y los selectores se aplican a la tabla visible. Si no hay coincidencias, muestra «No se encontraron ambientes disponibles bajo los criterios de filtrado seleccionados» (A002). Los filtros dejan intacto el cronograma importado. |
 | **Fase 4: Asignación posterior** |  |
 | **13.** El Mentor entra en «Publicar mentoría» (CUS-006) y selecciona la modalidad y el horario. |  |
-|  | **14.** En presencial muestra aulas disponibles para toda la duración y revalida al publicar. En virtual pasa al campo de enlace (A003). El panel administrativo acredita la gestión de cronogramas físicos. |
+|  | **14.** Para modalidad presencial, «Aula / Laboratorio» presenta los recintos disponibles para la fecha y toda la duración; la disponibilidad se vuelve a validar al publicar. Para modalidad virtual aparece el campo de enlace (A003). Estas opciones corresponden al formulario del Mentor. |
 
 ##### 7.3. Flujos alternativos
 
@@ -1043,7 +1052,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Pulsa «Cancelar». |  |
-|  | **A001-2.** Retira la selección del archivo sin procesarlo. |
+|  | **A001-2.** Retira nombre y tamaño, vuelve a mostrar la invitación a arrastrar o explorar archivos e inhabilita «Procesar Cronograma con Parser». La tabla conserva las franjas vigentes. |
 | **A001-3.** Selecciona otro documento si corresponde. |  |
 
 **Desenlace:** Quita la selección y vuelve al paso 3. La consulta de franjas sigue disponible.
@@ -1056,7 +1065,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Busca por recinto o día o ajusta filtros. |  |
-|  | **A002-2.** Muestra únicamente coincidencias; la consulta no reserva el aula. |
+|  | **A002-2.** Aplica el texto y los selectores a la tabla. Si no hay coincidencias, muestra el aviso de ausencia de ambientes con esos criterios. Para recuperar resultados, se puede borrar el texto o volver a «Todas las Aulas» y «Todos los Días». |
 | **A002-3.** Retira filtros o actualiza. |  |
 
 **Desenlace:** Mantiene los filtros y la tabla en la misma pantalla. Se pueden limpiar los criterios o consultar de nuevo.
@@ -1069,7 +1078,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A003-1.** Selecciona Virtual en CUS-006. |  |
-|  | **A003-2.** Presenta el campo de enlace; no constituye configuración institucional de salas. |
+|  | **A003-2.** En «Aprovisionamiento Virtual» muestra el campo «Enlace de teleconferencia virtual». El Mentor puede introducir un enlace propio o generar uno desde el formulario. La operación no acredita disponibilidad de una reunión ni configuración institucional del proveedor. |
 | **A003-3.** Continúa el caso de publicación. |  |
 
 **Desenlace:** El Mentor sigue en «Publicar mentoría» con la modalidad virtual. La administración de proveedores queda pendiente.
@@ -1083,7 +1092,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Rechaza selección/procesamiento y comunica restricción. |
+|  | **E001-1.** Al procesar el archivo seleccionado, muestra el rechazo de formato o tamaño en el área de carga. Mantiene disponible el selector para reemplazarlo y no muestra el resumen de éxito. |
 | **E001-2.** Selecciona un archivo compatible. |  |
 
 **Desenlace:** Muestra el rechazo de formato o tamaño. Se vuelve al paso 3 con un archivo compatible.
@@ -1095,7 +1104,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Muestra error; no confirma actualización exitosa. |
+|  | **E002-1.** Si el documento no se puede leer o procesar, muestra la alerta devuelta y vuelve a habilitar el botón si el archivo sigue seleccionado. No confirma nuevas franjas. |
 | **E002-2.** Corrige documento y verifica cronograma vigente antes de reintentar. |  |
 
 **Desenlace:** Mantiene la pantalla sin confirmación exitosa. El administrador puede reemplazar el archivo o reintentar el paso 5.
@@ -1107,7 +1116,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Informa problema disponible. |
+|  | **E003-1.** Muestra el error de consulta de franjas, por ejemplo «No se pudo consultar el cronograma vigente.». El icono de actualización vuelve a solicitar los datos cuando termina el intento. |
 | **E003-2.** Actualiza o reintenta cuando se restablezca. |  |
 
 **Desenlace:** La consulta termina con error. Se puede reabrir la pestaña o volver a solicitar las franjas.
@@ -1119,7 +1128,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E004-1.** Restringe la gestión de cronogramas. |
+|  | **E004-1.** La vista de Administración requiere el perfil autorizado. Si se intenta importar sin ese permiso, el sistema rechaza la operación y no muestra la confirmación de procesamiento. |
 | **E004-2.** Inicia sesión como administrador. |  |
 
 **Desenlace:** Termina el intento de acceso o importación. Se vuelve al paso 1 con sesión administrativa.
@@ -1191,24 +1200,26 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Acceso y consulta** |  |
 | **1.** El administrador abre «Administración» > «Catálogo Curricular (RF05)». |  |
-|  | **2.** Presenta el buscador por curso, código o tema, «Ciclo Formativo», «Actualizar», el listado «Asignaturas del Plan Curricular» y «Temario Silábico Oficial». El mantenimiento requiere privilegios (E002). |
-| **3.** Busca por texto, usa «Ciclo Formativo» para ciclos I a IV o todos, o activa el filtro de prioridad. |  |
-|  | **4.** Filtra por texto o ciclo y muestra el total encontrado. Al elegir una asignatura, presenta código, ciclo y temario agrupado por unidades. Puede limitarse a la consulta o ajustar filtros si no hay resultados (A001). |
+|  | **2.** Abre «Gestión y Mantenimiento del Catálogo Curricular Oficial (RF05 / CUS21)». El rótulo CUS21 pertenece a la numeración anterior. Presenta «Buscar por curso, código o tema silábico», «Ciclo Formativo», «Actualizar» y «Solo Materias Filtro Críticas de Deserción (EPIS-UPT)». A la izquierda aparece «Asignaturas del Plan Curricular» con contador; al seleccionar un registro, a la derecha se abre «Temario Silábico Oficial». El mantenimiento exige privilegios (E002). |
+| **3.** El Administrador escribe en el buscador, elige «Todos los Ciclos (I - IV)» o uno de los cuatro ciclos, o cambia la casilla de materias críticas, marcada inicialmente. Selecciona una asignatura de la lista resultante. |  |
+|  | **4.** Muestra las coincidencias por nombre o código y puede buscar temas en los detalles ya consultados. Cada asignatura presenta nombre, código, ciclo y, cuando corresponde, el distintivo «Filtro Crítica». El detalle muestra ciclo, créditos, ponderación y temas identificados por unidad, con título y descripción cuando existe. Para consulta sin cambio o filtros sin coincidencias, A001. |
 | **Fase 2: Registrar asignatura** |  |
 | **5.** Pulsa «Nueva Asignatura Crítica». |  |
-|  | **6.** Abre «Registrar Asignatura Crítica (RF05)» con código, nombre, ciclo 1–10, créditos, factor de ponderación y prioridad. Ofrece «Registrar Asignatura» y «Cancelar» (A004). |
-| **7.** Completa datos y presiona «Registrar Asignatura». |  |
-|  | **8.** Durante el envío muestra «Guardando...». Al aceptar el registro, refresca el listado. Para datos inválidos, E001; para falta de permisos o fallo de guardado, E002/E003. |
-| **9.** Revisa la nueva asignatura y selecciona su temario. |  |
-|  | **10.** Actualiza el listado y presenta el detalle de la asignatura. |
+|  | **6.** Abre «Registrar Asignatura Crítica (RF05)». Solicita «Código de Asignatura» (2 a 20 caracteres), nombre oficial (3 a 150), ciclo y créditos de 1 a 10, y factor de ponderación de 1,0 a 2,0, con incremento de 0,1 en el campo. La casilla «Materia Filtro Crítica» marca prioridad. Ofrece «Registrar Asignatura», «Cancelar» y cierre por × (A004). |
+| **7.** El Administrador completa los datos requeridos, revisa si corresponde marcar la asignatura como crítica y pulsa «Registrar Asignatura». |  |
+|  | **8.** Mientras guarda, cambia el botón a «Guardando...» y lo deshabilita. Valida los valores y registra el código en mayúsculas. Si acepta, cierra la ventana, muestra la confirmación con el nombre de la asignatura y vuelve a consultar el listado. Para datos o código duplicado, E001; permiso o fallo, E002/E003. |
+| **9.** Busca la asignatura registrada y la selecciona. Si no aparece por los criterios activos, revisa el texto, ciclo o condición de prioridad. |  |
+|  | **10.** Al seleccionar la asignatura, abre su detalle con nombre, código, ciclo, créditos y unidades disponibles. Si no tiene temas aún, muestra «No hay temas silábicos registrados para este curso». |
 | **Fase 3: Registrar tema silábico** |  |
 | **11.** Pulsa «Nuevo Tema». |  |
-|  | **12.** Abre «Incorporar Tema al Sílabo (RF05)» con título, unidad silábica y descripción. Ofrece «Incorporar Tema» y «Cancelar» (A004). |
-| **13.** Completa los datos del tema y confirma. |  |
-|  | **14.** Valida los campos, guarda el tema en la asignatura y refresca su temario. Si los datos o la operación fallan, sigue E001, E002 o E003 según corresponda. |
+|  | **12.** Abre «Incorporar Tema al Sílabo (RF05)». El «Título del Concepto o Tema Silábico» admite de 3 a 150 caracteres y la «Unidad Silábica Oficial» va de 1 a 10. La «Descripción Analítica del Contenido (Sílabo)» es opcional. Ofrece «Incorporar Tema», «Cancelar» y cierre por × (A004). |
+| **13.** El Administrador escribe el título, indica la unidad, agrega una descripción si corresponde y pulsa «Incorporar Tema». |  |
+|  | **14.** Muestra «Guardando...» mientras verifica los datos y deshabilita el envío. Al aceptar, cierra la ventana, confirma la incorporación con el nombre del tema y recarga el detalle de la asignatura. Si los datos o la operación fallan, E001, E002 o E003. |
 | **Fase 4: Verificación del catálogo** |  |
 | **15.** Revisa la información registrada. |  |
-|  | **16.** Muestra el temario actualizado. Las acciones «Editar Asignatura» y «Editar Tema» abren sus formularios (A002); «Desactivar Asignatura» y «Desactivar Tema» abren la confirmación (A003). |
+|  | **16.** Muestra el tema en su ficha y actualiza el contador de temas del temario. Los botones «Editar Asignatura» y «Editar Tema» abren los datos vigentes (A002). «Desactivar Asignatura» y «Desactivar Tema» solicitan confirmación indicando qué registro se afectará (A003). |
+
+**Referencia visual:** [captura histórica de la consulta curricular](docs/sprints/sprint-02/05-evidencias/capturas/02_curriculum_advanced_search.png). Conserva rótulos de la versión anterior. Para la ruta actual se sigue la narrativa.
 
 ##### 7.3. Flujos alternativos
 
@@ -1220,7 +1231,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Escribe un término, cambia ciclo o pulsa «Actualizar». |  |
-|  | **A001-2.** Filtra o recarga el catálogo; si no hay temas, muestra aviso correspondiente. |
+|  | **A001-2.** Aplica los filtros o recarga el listado. Si queda vacío, muestra «No se encontraron materias con el criterio especificado» y «Restablecer Filtros», que limpia texto, ciclo y prioridad. Si una asignatura no tiene temas, el aviso aparece en su temario. |
 | **A001-3.** Selecciona otra asignatura o cierra. |  |
 
 **Desenlace:** Permanece en la consulta. Ajusta búsqueda o ciclo en el paso 3. Si consulta desde «Cursos», conserva acceso de lectura.
@@ -1232,11 +1243,12 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **A002-1.** Pulsa «Editar Asignatura» o «Editar Tema», modifica campos y presiona «Guardar Cambios». |  |
-|  | **A002-2.** Presenta formulario precompletado, valida y actualiza el registro si concluye correctamente. |
-| **A002-3.** Revisa el resultado. |  |
+| **A002-1.** Pulsa «Editar Asignatura» en la tarjeta que desea modificar o «Editar Tema» junto al tema correspondiente. |  |
+|  | **A002-2.** Abre «Editar Asignatura Curricular» o «Editar Tema Silábico». Precarga los valores actuales en los mismos campos del registro y presenta «Guardar Cambios», «Cancelar» y ×. |
+| **A002-3.** Corrige los valores y pulsa «Guardar Cambios», o cierra el formulario para continuar sin modificación (A004). |  |
+|  | **A002-4.** Muestra «Guardando...» y deshabilita el envío. Si acepta, cierra la ventana, informa qué registro se actualizó y recarga el listado o el temario. Si falla, deja el formulario abierto (E001/E003/E004). |
 
-**Desenlace:** Tras «Guardar Cambios», vuelve al listado o al temario actualizado. Si falla, conserva el formulario disponible.
+**Desenlace:** Si se guarda, vuelve al listado o al temario actualizado. Si falla, puede corregir los datos en la ventana.
 
 ###### A003: Desactivar registro
 
@@ -1245,11 +1257,12 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **A003-1.** Pulsa «Desactivar Asignatura» o «Desactivar Tema» y confirma cuando se solicita. |  |
-|  | **A003-2.** Procesa la desactivación conforme a las restricciones del servicio y actualiza listado; no se presume eliminación física de relaciones históricas. |
-| **A003-3.** Verifica estado. |  |
+| **A003-1.** Pulsa «Desactivar Asignatura» o «Desactivar Tema» junto al registro que desea retirar. |  |
+|  | **A003-2.** El navegador muestra una confirmación. Identifica la asignatura por código y nombre, o el tema por su título, y pide confirmar la desactivación del catálogo o sílabo oficial. |
+| **A003-3.** Confirma para continuar o cancela para volver a la consulta. |  |
+|  | **A003-4.** Si confirma y la operación se acepta, muestra el aviso de desactivación y actualiza el listado o el temario. Si cancela, conserva el registro. Si se rechaza, E002/E004. |
 
-**Desenlace:** Si confirma la desactivación, vuelve al listado o temario sin el elemento activo. Si cancela, vuelve sin cambios.
+**Desenlace:** Vuelve a la lista o al temario. El registro deja de aparecer como activo solo cuando se confirma la operación y el sistema la acepta.
 
 ###### A004: Cancelar edición
 
@@ -1259,7 +1272,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A004-1.** Pulsa «Cancelar». |  |
-|  | **A004-2.** Cierra sin guardar la modificación pendiente. |
+|  | **A004-2.** Cierra el formulario y devuelve a la asignatura o al temario que estaba en revisión. El cierre por × o Escape también descarta la edición sin enviarla. |
 | **A004-3.** Retorna al catálogo. |  |
 
 **Desenlace:** Cierra el formulario y vuelve a la asignatura o al temario sin registrar la edición.
@@ -1273,7 +1286,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Rechaza la operación y muestra el error disponible. |
+|  | **E001-1.** Los campos obligatorios y rangos del formulario se comprueban al enviar. Si se rechaza el código por duplicado u otro dato inválido, aparece el aviso y el formulario permanece abierto para corregir. |
 | **E001-2.** Corrige código, nombre, ciclo, unidad u otro campo afectado. |  |
 
 **Desenlace:** Mantiene el formulario en edición y señala el problema. Se puede corregir y repetir el envío.
@@ -1285,7 +1298,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** No presenta controles administrativos o rechaza la modificación. |
+|  | **E002-1.** Una sesión sin permiso puede usar la consulta pública de «Cursos». Los controles de alta, edición y desactivación requieren privilegios. Una modificación no autorizada se rechaza sin mostrar éxito. |
 | **E002-2.** Consulta como visitante o inicia sesión autorizada. |  |
 
 **Desenlace:** Se deniega la escritura. El usuario puede continuar en la consulta pública de «Cursos».
@@ -1297,7 +1310,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Muestra el error disponible sin confirmar cambios. |
+|  | **E003-1.** Si falla la consulta, presenta el aviso en la vista de catálogo, desde donde puede usarse «Actualizar». Si falla un guardado, muestra el error y deja el formulario abierto. |
 | **E003-2.** Actualiza y verifica datos antes de reintentar. |  |
 
 **Desenlace:** Para consulta puede usar «Actualizar». Para guardado conserva el formulario si sigue abierto y verifica el resultado antes de repetir.
@@ -1309,7 +1322,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E004-1.** Rechaza la operación según respuesta del servicio. |
+|  | **E004-1.** Si el registro ya no existe o la operación se rechaza, muestra el motivo disponible y no confirma la edición o desactivación. Se puede actualizar el listado antes de repetir. |
 | **E004-2.** Revisa registro vigente y relaciones. |  |
 
 **Desenlace:** Se comunica el rechazo y se retorna al listado con el estado devuelto por el sistema.
@@ -1381,16 +1394,16 @@ Fuente: Elaboración propia.
 |---|---|
 | **Fase 1: Acceso al monitoreo existente** |  |
 | **1.** Selecciona «Administración» y «Monitoreo de Quórum». |  |
-|  | **2.** Muestra «Supervisión de Quórum y Sesiones EPIS» y el botón «Actualizar» al Administrador. El acceso desde otro perfil no está disponible (E002). |
+|  | **2.** Abre «Supervisión de Quórum y Sesiones EPIS». La explicación indica que el mínimo se calcula sobre el aforo y se contrasta con las reservas ratificadas. «Actualizar» vuelve a solicitar las sesiones y queda inactivo mientras carga. Si el perfil carece de acceso, E002. |
 | **3.** Espera la consulta de sesiones. |  |
-|  | **4.** Muestra «Cargando sesiones y estados de quórum...» y luego tarjetas con código de sesión, asignatura, tema, mentor, horario, modalidad y lugar. Si no hay ofertas activas, A001; si falla la consulta, E001. |
+|  | **4.** Muestra «Cargando sesiones y estados de quórum...» y luego las tarjetas. Cada una identifica asignatura, código, modalidad, tema, mentor, horario y lugar. Si no aparecen ofertas activas, A001. Si se muestra un error, E001. |
 | **5.** Compara los indicadores entre sesiones. |  |
-|  | **6.** En cada tarjeta muestra inscritos, ratificados, mínimo, porcentaje y estado, como «En convocatoria», «Quórum viable» o «Quórum insuficiente». El Administrador puede comparar tarjetas o leer una sola (A002). |
+|  | **6.** Cada tarjeta muestra el estado y la línea con inscritos, ratificados y mínimo sobre el aforo, incluido su porcentaje. «Quórum viable» es un indicador del conteo; «Confirmada» es el estado de la sesión. Se pueden comparar tarjetas en la misma vista (A002). |
 | **7.** Presiona «Actualizar». |  |
-|  | **8.** Renueva los datos. Si no hay sesiones, A001; si hay error, E001. |
+|  | **8.** Mientras consulta de nuevo, oculta las tarjetas y muestra el aviso de carga. Al terminar, vuelve a presentar los datos disponibles y habilita «Actualizar». La consulta no cambia sesiones, reservas ni la configuración del corte. |
 | **Fase 2: Analítica consolidada (propuesta)** |  |
 | **9.** Selecciona periodo e indicadores institucionales de interés. |  |
-|  | **10.** La propuesta requiere presentar oferta, demanda, participación y calidad agregadas para el periodo, con unidad, fuente y definición. Si falta información suficiente, E003. No se identificó esa pantalla integral. |
+|  | **10.** En el alcance previsto, la consulta agregaría oferta, demanda, participación y calidad para el periodo. Cada indicador requeriría unidad, fuente, periodo y definición. Sin ellos, E003. El monitoreo operativo disponible corresponde a las tarjetas de quórum. |
 | **11.** Revisa resultados y solicita el reporte cuando corresponda. |  |
 |  | **12.** Deberá presentar valores contextualizados por periodo, sin confundir simulación algorítmica con datos operativos reales; exportación corresponde a CUS-011. |
 
@@ -1403,9 +1416,8 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-| **A001-1.** Consulta otro momento o actualiza. |  |
-|  | **A001-2.** Muestra «No se registraron ofertas de mentoría activas en la plataforma». |
-| **A001-3.** Retorna al panel. |  |
+|  | **A001-1.** Muestra «No se registraron ofertas de mentoría activas en la plataforma.» en el espacio de las tarjetas. El botón «Actualizar» sigue disponible después de la carga. |
+| **A001-2.** El Administrador permanece en la misma vista y puede pulsar «Actualizar» más tarde. |  |
 
 **Desenlace:** La vista queda abierta con el aviso de ausencia de ofertas activas. Puede volver a pulsar «Actualizar».
 
@@ -1417,7 +1429,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Localiza la tarjeta por asignatura y código de sesión. |  |
-|  | **A002-2.** Muestra inscritos, ratificados y mínimo. |
+|  | **A002-2.** La tarjeta muestra modalidad, tema, mentor y horario junto al estado y la línea de inscritos, ratificados y mínimo. La consulta específica se realiza leyendo la tarjeta; no abre otra ventana. |
 | **A002-3.** Compara con otras sesiones. |  |
 
 **Desenlace:** Lee una tarjeta de sesión en el mismo panel, sin abrir detalle adicional. Puede comparar otra tarjeta.
@@ -1431,7 +1443,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Informa error disponible; no debe representar ausencia de datos como cero. |
+|  | **E001-1.** Muestra el aviso de fallo, por ejemplo «Error al cargar ofertas», y habilita «Actualizar» cuando termina. Sin una respuesta válida, la ausencia de tarjetas no debe interpretarse como cero sesiones. |
 | **E001-2.** Actualiza y revisa la conexión. |  |
 
 **Desenlace:** Muestra el aviso de consulta. Puede volver al paso 7 con «Actualizar».
@@ -1443,7 +1455,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Restringe panel. |
+|  | **E002-1.** El perfil sin privilegios no tiene acceso al monitor de «Administración». El intento no habilita las tarjetas ni permite consultar sus indicadores. |
 | **E002-2.** Inicia sesión como administrador. |  |
 
 **Desenlace:** No abre el monitoreo con el perfil activo. Termina el intento de consulta.
@@ -1455,7 +1467,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá informar que el indicador no está disponible. |
+|  | **E003-1.** En la propuesta, una métrica sin definición o cobertura suficiente se señalaría como no disponible para ese periodo. La consulta operativa del quórum sigue siendo independiente. |
 | **E003-2.** Ajusta el periodo o solicita definición. |  |
 
 **Desenlace:** El indicador queda sin resultado publicable. Se requeriría redefinir el periodo o la métrica antes del paso 9.
@@ -1531,7 +1543,7 @@ Fuente: Elaboración propia.
 | **1.** El evaluador accede a la bandeja de postulaciones pendientes. |  |
 |  | **2.** La bandeja propuesta debería distinguir las postulaciones pendientes con identidad, fecha, ciclo y asignaturas declaradas. En el sistema actual se identifica «Gestión de Roles», que cubre la promoción, no esta evaluación. |
 | **3.** Selecciona una postulación. |  |
-|  | **4.** Deberá mostrar el expediente y los antecedentes necesarios para la evaluación. |
+|  | **4.** La revisión propuesta reuniría el ciclo declarado, las asignaturas a enseñar y la evidencia pertinente. El Comité consultaría el expediente antes de registrar su decisión; el alcance actual de «Gestión de Roles» no incluye ese expediente evaluador. |
 | **Fase 2: Evaluación (propuesto)** |  |
 | **5.** Comprueba el ciclo VII a X y el mérito en las asignaturas a enseñar. |  |
 |  | **6.** Deberá permitir registrar el resultado de cada criterio, incluyendo la nota mínima de 14 indicada en RN-03. Si falta evidencia, A001. |
@@ -1541,7 +1553,7 @@ Fuente: Elaboración propia.
 | **9.** Confirma la evaluación aprobatoria. |  |
 |  | **10.** La propuesta debería registrar la resolución, la fecha y el evaluador. Tras una aprobación, el Administrador otorgaría el rol por CUS-010; la decisión del comité no lo asignaría automáticamente. Si falla el registro, E003. |
 | **11.** Consulta el resultado. |  |
-|  | **12.** Deberá mostrar el estado final de la postulación y evitar decisiones simultáneas incompatibles. |
+|  | **12.** La propuesta permitiría comprobar si la evaluación queda aprobada, rechazada o pendiente de subsanación. La aprobación solo habilitaría la intervención administrativa de CUS-010. |
 
 ##### 7.3. Flujos alternativos
 
@@ -1553,7 +1565,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Registra qué información requiere aclaración. |  |
-|  | **A001-2.** Deberá conservar la evaluación pendiente y la observación. |
+|  | **A001-2.** La evaluación propuesta quedaría pendiente con el criterio sin acreditar y la información requerida. La subsanación no concedería el rol Mentor. |
 | **A001-3.** Retoma cuando exista evidencia. |  |
 
 **Desenlace:** La evaluación queda pendiente. Retomaría el paso 3 con evidencia nueva.
@@ -1566,7 +1578,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Registra motivo y confirma rechazo. |  |
-|  | **A002-2.** Deberá conservar decisión sin otorgar rol Mentor. |
+|  | **A002-2.** La resolución propuesta conservaría el criterio incumplido y su motivo. La asignación de CUS-010 no se iniciaría por ese expediente. |
 | **A002-3.** Finaliza la evaluación. |  |
 
 **Desenlace:** Cerraría la evaluación con rechazo motivado. No se ejecuta CUS-010 por esa postulación.
@@ -1580,7 +1592,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Deberá impedir consultar o resolver expedientes. |
+|  | **E001-1.** La propuesta limitaría la revisión y la decisión a quienes tengan atribuciones sobre el expediente. El intento no cambiaría su estado. |
 | **E001-2.** Solicita acceso por canal institucional. |  |
 
 **Desenlace:** Terminaría el intento sin acceso o decisión. El evaluador debe acreditar autorización antes de volver.
@@ -1592,7 +1604,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Deberá impedir cierre y mostrar motivo. |
+|  | **E002-1.** Un expediente incompleto seguiría pendiente; si ya tiene resolución, se consultaría la existente antes de tramitar otra. |
 | **E002-2.** Revisa información o consulta estado actualizado. |  |
 
 **Desenlace:** Se revisaría el expediente en el paso 3, o se consultaría su resolución previa si ya está cerrado.
@@ -1604,7 +1616,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá informar el fallo sin declarar decisión confirmada. |
+|  | **E003-1.** Si no queda registrada la resolución, la propuesta no la mostraría como confirmada ni iniciaría la asignación del rol. |
 | **E003-2.** Comprueba el estado antes de repetir. |  |
 
 **Desenlace:** El evaluador comprobaría el estado en el paso 11. Solo repetiría si la evaluación sigue abierta.
@@ -1679,7 +1691,7 @@ Fuente: Elaboración propia.
 |  | **2.** «Mis reservas» muestra el distintivo «Inasistencia Registrada» cuando procede. El registro de justificación de los pasos siguientes es una propuesta y no tiene control visible acreditado. |
 | **Fase 2: Registro de justificación (propuesto)** |  |
 | **3.** Selecciona la reserva ausente y solicita registrar una justificación. |  |
-|  | **4.** Deberá mostrar sesión y estado, motivo obligatorio y condiciones institucionales aplicables. Los documentos adjuntos y plazo requieren definición. |
+|  | **4.** El trámite previsto vincularía la sesión, el registro de inasistencia y el motivo declarado. El plazo y la evidencia admisible quedan por definir. En «Mis reservas» se acredita la consulta del estado, no el envío de la justificación. |
 | **5.** Describe la circunstancia y envía. |  |
 |  | **6.** La propuesta debería comprobar que la reserva pertenece al solicitante, que la inasistencia admite trámite y que contiene motivo sin duplicidad (E001/E002). El envío no cambiaría por sí solo la asistencia. |
 | **Fase 3: Revisión institucional (propuesto)** |  |
@@ -1688,7 +1700,7 @@ Fuente: Elaboración propia.
 | **9.** Registra la decisión. |  |
 |  | **10.** La propuesta debería guardar resultado, fecha y responsable antes de informar la resolución. Solo se aplicarían efectos definidos por la política institucional. Si no se guarda, E003. |
 | **11.** El solicitante consulta su resultado. |  |
-|  | **12.** Deberá presentar la resolución sin confundir justificación con asistencia efectiva. |
+|  | **12.** La resolución propuesta indicaría el estado del trámite y los efectos que determine el reglamento. La justificación y la asistencia efectiva seguirían siendo conceptos distintos. |
 
 ##### 7.3. Flujos alternativos
 
@@ -1700,7 +1712,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** El responsable solicita aclaración. |  |
-|  | **A001-2.** Deberá conservar solicitud pendiente y observación. |
+|  | **A001-2.** La solicitud prevista quedaría pendiente de información adicional. El registro de asistencia conservaría su estado mientras se completa el trámite. |
 | **A001-3.** El estudiante subsana si la política lo permite. |  |
 
 **Desenlace:** La solicitud seguiría pendiente de información. La revisión se retomaría en el paso 7.
@@ -1713,7 +1725,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** El responsable registra el motivo. |  |
-|  | **A002-2.** Deberá conservar rechazo y estado de asistencia original. |
+|  | **A002-2.** El rechazo motivado quedaría asociado a la solicitud. Solo el reglamento aprobado definiría un efecto sobre el registro académico. |
 | **A002-3.** Finaliza el trámite. |  |
 
 **Desenlace:** Quedaría registrada una resolución motivada. El estudiante podría consultarla en el paso 11.
@@ -1727,7 +1739,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Deberá bloquear registro y explicar condición. |
+|  | **E001-1.** La propuesta impediría justificar una reserva ajena, inelegible o fuera del plazo que se apruebe. La consulta de «Mis reservas» seguiría disponible. |
 | **E001-2.** Consulta estado o canal institucional. |  |
 
 **Desenlace:** Terminaría el intento de registro para esa reserva. El estudiante vuelve a «Mis reservas».
@@ -1739,7 +1751,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Deberá impedir duplicidad y pedir corrección. |
+|  | **E002-1.** La solicitud prevista exigiría un motivo y evitaría un segundo trámite incompatible. Si ya existe uno, se consultaría su estado. |
 | **E002-2.** Revisa los datos. |  |
 
 **Desenlace:** Se podría corregir el motivo en el paso 5 o consultar la solicitud previa si hay duplicidad.
@@ -1751,7 +1763,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá informar error sin declarar éxito. |
+|  | **E003-1.** El envío o la decisión quedarían sin confirmar si no se conservan. Se debería verificar el estado antes de repetir la operación. |
 | **E003-2.** Verifica estado antes de reintentar. |  |
 
 **Desenlace:** El actor comprobaría el estado antes de repetir desde el paso 5 o 9.
@@ -1825,14 +1837,14 @@ Fuente: Elaboración propia.
 | **1.** El administrador accede a la analítica institucional y selecciona un periodo. |  |
 |  | **2.** La propuesta debería ofrecer periodo, alcance e indicadores autorizados. En el sistema actual se identifica «Monitoreo de Quórum», sin exportación ejecutiva acreditada. Si el usuario no tiene permiso, E001. |
 | **3.** Selecciona las métricas que requiere consolidar. |  |
-|  | **4.** Deberá mostrar alcance de datos y una vista previa con totales y unidades. |
+|  | **4.** La preparación propuesta permitiría contrastar qué sesiones entran en el periodo, qué indicadores se incluirían y en qué unidades se expresan. Esta información forma parte del diseño del reporte. |
 | **Fase 2: Generación (propuesto)** |  |
 | **5.** Elige el formato de salida que haya sido aprobado y solicita la generación. |  |
 |  | **6.** La propuesta debería verificar autorización, datos del periodo y formato aprobado (E001/E003), limitar los datos personales y omitir la generación si el periodo no tiene información (A002). |
 | **7.** Revisa la vista previa. |  |
 |  | **8.** La vista previa propuesta debería mostrar alcance, periodo, unidades y totales. Permitiría ajustar filtros antes de confirmar (A001). |
 | **9.** Confirma la descarga. |  |
-|  | **10.** Deberá generar el archivo en el formato definido y permitir descargarlo; si falla, E002. |
+|  | **10.** La generación prevista produciría un archivo con el periodo, fecha, alcance y métricas autorizadas. La opción de descarga quedaría disponible solo cuando la generación termine correctamente (E002). |
 | **11.** Verifica el reporte. |  |
 |  | **12.** Deberá conservar los indicadores consultados y permitir una nueva generación con filtros distintos. |
 
@@ -1846,7 +1858,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Modifica periodo o indicadores. |  |
-|  | **A001-2.** Deberá actualizar vista previa. |
+|  | **A001-2.** La propuesta recalcularía la cobertura, las unidades y los totales con los nuevos criterios antes de generar el archivo. |
 | **A001-3.** Revisa y genera. |  |
 
 **Desenlace:** Volvería al paso 1 o 3 y se recalcularía la vista previa.
@@ -1859,7 +1871,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Selecciona otro periodo. |  |
-|  | **A002-2.** Deberá informar ausencia de datos sin inventar totales. |
+|  | **A002-2.** Un periodo sin información suficiente quedaría identificado como tal. La propuesta permitiría ajustar el alcance sin generar un reporte vacío. |
 | **A002-3.** Revisa el nuevo resultado. |  |
 
 **Desenlace:** No se generaría un reporte. Se podría ajustar el periodo en el paso 1.
@@ -1873,7 +1885,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Deberá impedir generación y descarga. |
+|  | **E001-1.** La propuesta limitaría los indicadores y su exportación al ámbito autorizado. El intento no entregaría el archivo. |
 | **E001-2.** Solicita acceso autorizado. |  |
 
 **Desenlace:** Concluiría el intento sin acceso a datos o descarga.
@@ -1885,7 +1897,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Deberá comunicar fallo sin afirmar descarga completada. |
+|  | **E002-1.** El reporte no se presentaría como descargable si fallan la obtención de datos o la generación. Los registros de las sesiones quedarían intactos. |
 | **E002-2.** Corrige filtros o reintenta. |  |
 
 **Desenlace:** No confirmaría un archivo generado. Se podría volver a la validación del paso 6.
@@ -1897,7 +1909,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá bloquear exportación no soportada. |
+|  | **E003-1.** La propuesta requeriría elegir un formato aprobado para el conjunto de datos y explicitaría su alcance antes de generar. |
 | **E003-2.** Selecciona formato autorizado. |  |
 
 **Desenlace:** Bloquearía la generación y permitiría seleccionar un formato aprobado en el paso 5.
@@ -1971,12 +1983,12 @@ Fuente: Elaboración propia.
 | **1.** Accede a la configuración de recomendaciones. |  |
 |  | **2.** La propuesta debería mostrar la configuración vigente de afinidad curricular, reputación, carga y prioridad de materia. «Catálogo Curricular (RF05)» permite mantener la prioridad de una asignatura, una función distinta de editar pesos globales. |
 | **3.** Revisa el alcance de cada parámetro. |  |
-|  | **4.** Deberá distinguir parámetros ajustables de reglas institucionales fijas y del número de candidatos seleccionable por el mentoreado (CUS-002). |
+|  | **4.** La propuesta diferenciaría la prioridad de una asignatura, que se gestiona en el catálogo, del peso global que influiría en el orden de todas las recomendaciones. El selector del número de candidatos pertenece a la consulta del Mentoreado. |
 | **Fase 2: Edición (propuesto)** |  |
 | **5.** Modifica los parámetros permitidos. |  |
 |  | **6.** La propuesta debería señalar qué parámetro incumple el tipo, rango o coherencia admitidos (E001) y permitir revisar la edición antes de aplicarla. |
 | **7.** Solicita una comprobación previa. |  |
-|  | **8.** Deberá presentar el resultado de validación y, si se autoriza, una comparación controlada con datos de prueba, sin afectar ofertas reales. |
+|  | **8.** Si se autoriza una comprobación, la propuesta compararía resultados bajo los valores vigentes y los propuestos con datos de prueba. Los nuevos valores solo entrarían en vigor tras validación y aprobación. |
 | **Fase 3: Aplicación (propuesto)** |  |
 | **9.** Confirma la nueva configuración. |  |
 |  | **10.** La propuesta debería comprobar autorización, conservar responsable, fecha y valores anteriores, y mostrar qué configuración quedó vigente (E002/E003). |
@@ -1993,7 +2005,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Abandona la edición. |  |
-|  | **A001-2.** Deberá conservar configuración anterior. |
+|  | **A001-2.** La edición prevista se descartaría y se volverían a consultar los valores vigentes. La recomendación continuaría con esos valores. |
 | **A001-3.** Retorna a consulta. |  |
 
 **Desenlace:** Descartaría la edición y regresaría a la consulta del paso 3.
@@ -2006,7 +2018,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Solicita restauración y confirma. |  |
-|  | **A002-2.** Deberá validar y registrar una nueva versión con los valores restaurados. |
+|  | **A002-2.** La versión anterior solo se restauraría si está autorizada y pasa la validación prevista. La operación conservaría la referencia a los valores sustituidos. |
 | **A002-3.** Consulta valores vigentes. |  |
 
 **Desenlace:** Cargaría una versión autorizada y retomaría la validación del paso 6.
@@ -2020,7 +2032,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Deberá impedir guardar y señalar la restricción. |
+|  | **E001-1.** La propuesta señalaría el parámetro fuera de rango y conservaría los valores vigentes hasta obtener una edición válida. |
 | **E001-2.** Corrige valores. |  |
 
 **Desenlace:** Conservaría los valores vigentes y permitiría corregir la edición en el paso 5.
@@ -2032,7 +2044,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Deberá restringir consulta sensible y cambios. |
+|  | **E002-1.** La consulta o la modificación se limitarían a las atribuciones autorizadas. El intento no aplicaría valores nuevos. |
 | **E002-2.** Solicita acceso. |  |
 
 **Desenlace:** Terminaría el intento de consulta o edición sin aplicar cambios.
@@ -2044,7 +2056,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá conservar configuración vigente y comunicar fallo. |
+|  | **E003-1.** Una validación o aplicación fallida dejaría los valores vigentes como referencia hasta comprobar el resultado. |
 | **E003-2.** Verifica estado antes de repetir. |  |
 
 **Desenlace:** Los parámetros vigentes seguirían siendo la referencia. Se revisaría el estado antes de repetir la validación.
@@ -2121,12 +2133,12 @@ Fuente: Elaboración propia.
 |  | **4.** La lista propuesta mostraría fecha, categoría y resultado. Si el criterio es inválido, E003; si falla la recuperación, E002; si no hay coincidencias, A002. |
 | **Fase 2: Revisión (propuesto)** |  |
 | **5.** Selecciona un evento para consultar su detalle. |  |
-|  | **6.** El detalle propuesto permitiría revisar contexto autorizado, especialmente para consentimiento (A001), conservando el registro en modo de consulta. |
+|  | **6.** La revisión prevista limitaría el detalle al contexto autorizado de acceso, consentimiento o cambio de rol. El consentimiento, cuando corresponda, se examinaría por su versión y resultado sin alterar la evidencia de origen (A001). |
 | **7.** Identifica una anomalía o consulta otro conjunto. |  |
 |  | **8.** Deberá permitir filtrar nuevamente y conservar la evidencia de origen; la gestión de incidentes externos deberá definirse por separado. |
 | **Fase 3: Finalización (propuesto)** |  |
 | **9.** Cierra la consulta. |  |
-|  | **10.** Deberá mantener la integridad de los registros y limitar la exposición de datos personales. |
+|  | **10.** Al concluir la consulta prevista, los eventos conservarían su contenido. El alcance de retención, gestión de incidentes y acceso institucional queda por definir. |
 
 ##### 7.3. Flujos alternativos
 
@@ -2138,7 +2150,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Selecciona el evento de consentimiento. |  |
-|  | **A001-2.** Deberá presentar estado, versión y fecha disponibles, conforme al permiso. |
+|  | **A001-2.** La revisión prevista de consentimiento consultaría versión y resultado dentro del ámbito autorizado, conservando el registro. |
 | **A001-3.** Retorna al listado. |  |
 
 **Desenlace:** La vista mostraría el contexto de consentimiento autorizado y permitiría retomar filtros en el paso 3.
@@ -2151,7 +2163,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Cambia filtros. |  |
-|  | **A002-2.** Deberá indicar ausencia de resultados, no ausencia probada de incidentes. |
+|  | **A002-2.** Se distinguiría una consulta sin coincidencias de la ausencia comprobada de incidentes. La propuesta permitiría ajustar periodo o categoría. |
 | **A002-3.** Consulta otro periodo. |  |
 
 **Desenlace:** Mostraría una lista vacía. Se podría ajustar filtros en el paso 3 o cerrar en el paso 9.
@@ -2165,7 +2177,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Deberá bloquear consulta y comunicar restricción. |
+|  | **E001-1.** La propuesta restringiría eventos y detalle al ámbito autorizado del actor. No se mostrarían registros fuera de ese alcance. |
 | **E001-2.** Solicita permisos institucionales. |  |
 
 **Desenlace:** Restringiría el acceso a la consulta o al detalle. Puede volver a una consulta dentro de su alcance.
@@ -2177,7 +2189,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Deberá informar que no puede recuperar evidencia. |
+|  | **E002-1.** Un fallo de recuperación se distinguiría de una consulta vacía. Se requeriría verificar disponibilidad o cobertura antes de volver a consultar. |
 | **E002-2.** Reintenta o deriva al responsable. |  |
 
 **Desenlace:** Se informaría de la falta de registros y se podría volver al paso 3 cuando estén disponibles.
@@ -2189,7 +2201,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá solicitar corrección sin exponer datos. |
+|  | **E003-1.** La propuesta señalaría el periodo o criterio inválido antes de buscar y conservaría los criterios editables. |
 | **E003-2.** Ajusta filtros. |  |
 
 **Desenlace:** Se conservarían los criterios editables para corregirlos en el paso 3.
@@ -2268,11 +2280,11 @@ Fuente: Elaboración propia.
 | **5.** Selecciona los parámetros autorizados que necesita ajustar. |  |
 |  | **6.** La propuesta debería validar valores, rangos y compatibilidad con ratificación, desistimiento y quórum (E001). Para penalizaciones se requiere una política institucional aprobada. |
 | **7.** Revisa el alcance temporal del cambio. |  |
-|  | **8.** Deberá indicar desde cuándo aplica y si afecta nuevas ofertas, evitando cambios retroactivos no autorizados. |
+|  | **8.** La propuesta debería indicar la fecha de vigencia y las sesiones a las que se aplicaría el cambio. Los efectos sobre reservas ya registradas dependerían de una política institucional aprobada. |
 | **9.** Confirma la actualización. |  |
 |  | **10.** La propuesta debería verificar el permiso y registrar los nuevos valores, quién los aplicó y su fecha de vigencia (E002/E003). Consultar el panel no ejecuta el corte. |
 | **11.** Consulta el resultado. |  |
-|  | **12.** Deberá mostrar configuración vigente. El corte operativo se ejecuta mediante CUS-023, no mediante la sola consulta. |
+|  | **12.** La consulta propuesta mostraría qué valores quedaron vigentes. La comprobación de su aplicación operativa correspondería al corte de CUS-023. |
 
 ##### 7.3. Flujos alternativos
 
@@ -2284,7 +2296,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A001-1.** Abandona los cambios. |  |
-|  | **A001-2.** Deberá conservar parámetros vigentes. |
+|  | **A001-2.** La propuesta descartaría los valores en edición. Las reglas vigentes seguirían aplicándose a las sesiones con el alcance ya aprobado. |
 | **A001-3.** Retorna al monitoreo. |  |
 
 **Desenlace:** Descartaría los valores en edición y volvería a la consulta del paso 3.
@@ -2297,7 +2309,7 @@ Fuente: Elaboración propia.
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
 | **A002-1.** Revisa los parámetros. |  |
-|  | **A002-2.** Deberá presentar información sin cambiar valores. En el sistema actual puede consultar el quórum en Administración. |
+|  | **A002-2.** La consulta prevista mostraría valores y alcance vigentes sin ejecutarlos. El «Monitoreo de Quórum» solo muestra los indicadores de sus sesiones. |
 | **A002-3.** Cierra la consulta. |  |
 
 **Desenlace:** Concluiría la consulta en el paso 11. La configuración y las reservas quedarían intactas.
@@ -2311,7 +2323,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E001-1.** Deberá bloquear actualización y mostrar motivo. |
+|  | **E001-1.** La propuesta señalaría la incompatibilidad con la regla institucional y permitiría revisar los valores antes de aplicarlos. |
 | **E001-2.** Corrige datos. |  |
 
 **Desenlace:** Bloquearía la aplicación. Se podrían corregir los valores en el paso 5.
@@ -2323,7 +2335,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E002-1.** Deberá rechazar la modificación. |
+|  | **E002-1.** La propuesta impediría registrar cambios sin atribuciones. El intento dejaría intactas la configuración vigente y las reservas. |
 | **E002-2.** Solicita acceso institucional. |  |
 
 **Desenlace:** Terminaría el intento sin registrar cambios.
@@ -2335,7 +2347,7 @@ Fuente: Elaboración propia.
 
 | **Acción del Actor** | **Respuesta del Sistema** |
 |---|---|
-|  | **E003-1.** Deberá conservar valores vigentes y no declarar éxito. |
+|  | **E003-1.** Si falla el registro, no se declararía vigente la modificación. Se comprobaría qué valores quedaron aplicados antes de reintentar. |
 | **E003-2.** Comprueba antes de reintentar. |  |
 
 **Desenlace:** No daría el cambio por vigente. Se comprobaría el resultado en el paso 11 antes de reintentar.

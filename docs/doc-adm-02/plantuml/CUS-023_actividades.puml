@@ -28,8 +28,9 @@ if (¿Se inicia evaluación de corte?) then (Sí)
   :Identificar sesiones cuyo corte T-24 h\nse alcanzó;
   if (¿Sesión evaluable y no procesada?\n[A001/E001]) then (Sí)
     :Contar ratificaciones y calcular mínimo\nconfigurado;
+    :Cancelar reservas provisionales\nsin ratificación al corte;
     if (¿Alcanza quórum mínimo?) then (Sí)
-      :Confirmar sesión y tratar reservas no\nratificadas conforme al corte;
+      :Confirmar sesión;
       else (No)
       :Marcar QUORUM_INSUFICIENTE [A002];
     endif
