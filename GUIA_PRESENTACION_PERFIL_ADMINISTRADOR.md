@@ -72,20 +72,20 @@ Los ocho primeros casos aportan una acción visible o una participación adminis
 
 | Módulo | CUS | Denominación oficial del catálogo de trabajo | Participación | Prioridad para la exposición |
 |---|---|---|---|---|
-| MOD-01 | CUS-001 | [Iniciar sesión institucional con 2FA](#cus-001) | Compartida con estudiantes | Alta · abrir la demo |
-| MOD-01 | CUS-010 | [Gestionar asignación de roles de usuario](#cus-010) | Directa y exclusiva para los cambios de rol Mentor | Alta · operación principal |
-| MOD-03 | CUS-023 | [Evaluar quórum y ejecutar corte automático (T-24h)](#cus-023) | Compartida · supervisión administrativa, corte automático y contingencia del mentor | Alta · mostrar supervisión |
-| MOD-04 | CUS-019 | [Consultar bitácoras de mentoría por tutor](#cus-019) | Directa para consulta, visado y observación · Tutor previsto | Alta · operación principal |
-| MOD-04 | CUS-014 | [Emitir constancia de horas de mentoría](#cus-014) | Compartida · Administrador visa, Mentor emite en su pantalla | Media · mostrar dependencia |
-| MOD-05 | CUS-017 | [Configurar ambientes físicos y virtuales](#cus-017) | Directa en importación · Mentor usa disponibilidad al publicar | Alta · operación principal |
-| MOD-05 | CUS-020 | [Gestionar catálogo curricular y asignaturas](#cus-020) | Directa en mantenimiento · consulta compartida y pública | Alta · operación principal |
-| MOD-05 | CUS-009 | [Consultar analítica institucional de mentorías](#cus-009) | Directa · consulta de monitoreo disponible | Media · explicar alcance |
-| MOD-02 | CUS-021 | [Evaluar postulaciones a mentor por comité](#cus-021) | Prevista · Comité y Administrador | Baja · explicación documental |
-| MOD-04 | CUS-018 | [Gestionar justificación de inasistencia a sesión](#cus-018) | Prevista · Estudiante y responsable académico, eventualmente Administrador | Baja · explicación documental |
-| MOD-05 | CUS-011 | [Exportar reportes ejecutivos consolidados](#cus-011) | Directa prevista | Baja · explicación documental |
-| MOD-05 | CUS-015 | [Configurar parámetros del algoritmo de recomendación](#cus-015) | Directa prevista | Baja · explicación documental |
-| MOD-05 | CUS-016 | [Gestionar auditoría de eventos de seguridad](#cus-016) | Directa prevista · responsable de seguridad por definir | Baja · explicación documental |
-| MOD-05 | CUS-022 | [Configurar parámetros de corte y penalización](#cus-022) | Directa prevista | Baja · explicación documental |
+| MOD-01 | CUS-001 | [Iniciar sesión institucional con 2FA](#cus-001) | Compartida con estudiantes | 
+| MOD-01 | CUS-010 | [Gestionar asignación de roles de usuario](#cus-010) | Directa y exclusiva para los cambios de rol Mentor |
+| MOD-03 | CUS-023 | [Evaluar quórum y ejecutar corte automático (T-24h)](#cus-023) | Compartida · supervisión administrativa, corte automático y contingencia del mentor | 
+| MOD-04 | CUS-019 | [Consultar bitácoras de mentoría por tutor](#cus-019) | Directa para consulta, visado y observación · Tutor previsto | 
+| MOD-04 | CUS-014 | [Emitir constancia de horas de mentoría](#cus-014) | Compartida · Administrador visa, Mentor emite en su pantalla | 
+| MOD-05 | CUS-017 | [Configurar ambientes físicos y virtuales](#cus-017) | Directa en importación · Mentor usa disponibilidad al publicar | 
+| MOD-05 | CUS-020 | [Gestionar catálogo curricular y asignaturas](#cus-020) | Directa en mantenimiento · consulta compartida y pública |
+| MOD-05 | CUS-009 | [Consultar analítica institucional de mentorías](#cus-009) | Directa · consulta de monitoreo disponible | 
+| MOD-02 | CUS-021 | [Evaluar postulaciones a mentor por comité](#cus-021) | Prevista · Comité y Administrador | 
+| MOD-04 | CUS-018 | [Gestionar justificación de inasistencia a sesión](#cus-018) | Prevista · Estudiante y responsable académico, eventualmente Administrador |
+| MOD-05 | CUS-011 | [Exportar reportes ejecutivos consolidados](#cus-011) | Directa prevista |
+| MOD-05 | CUS-015 | [Configurar parámetros del algoritmo de recomendación](#cus-015) | Directa prevista |
+| MOD-05 | CUS-016 | [Gestionar auditoría de eventos de seguridad](#cus-016) | Directa prevista · responsable de seguridad por definir |
+| MOD-05 | CUS-022 | [Configurar parámetros de corte y penalización](#cus-022) | Directa prevista | 
 
 ## 3.3. Desarrollo por caso de uso
 
