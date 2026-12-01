@@ -1,0 +1,62 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-001_caso_de_uso.puml
+left to right direction
+title CUS-001 — Iniciar sesión institucional con 2FA\nCaso de uso · DOC-ADM-02 · Flujo identificado
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Estudiante Mentoreado" as m
+actor "Estudiante Mentor" as t
+actor "Administrador\ninstitucional" as a
+actor "Servicio de correo\ninstitucional" as s
+actor "Google Workspace" as g
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-001 — Iniciar sesión\ninstitucional con 2FA" as UC #EBF3FB
+  usecase "Verificar código OTP" as otp #EBF3FB
+  usecase "A001 · Acceso con Google" as google #EBF3FB
+  usecase "Registrar consentimiento\ninformado" as c #EBF3FB
+  usecase "A002 · Reenviar código" as r #EBF3FB
+  usecase "A005 · Cerrar sesión" as out #EBF3FB
+}
+m -- UC
+t -- UC
+a -- UC
+s -- otp
+g -- google
+otp ..> UC : <<extend>>\n[Acceso por correo]
+google ..> UC : <<extend>>\n[Google disponible y elegido]
+c ..> UC : <<extend>>\n[Sin consentimiento vigente]
+r ..> otp : <<extend>>\n[Reenvío habilitado]
+m -- out
+t -- out
+a -- out
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Acceso mediante Google institucional
+  A002 · Reenvío del código de verificación
+  A003 · Acceso con consentimiento vigente
+  A004 · Cambiar correo o cancelar el desafío
+  visible
+  A005 · Cierre voluntario de sesión
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Correo no institucional o no válido
+  E002 · No se puede emitir o enviar el código
+  E003 · Código incorrecto
+  E004 · Código vencido
+  E005 · Máximo de intentos de verificación
+  alcanzado
+  E006 · Espera obligatoria o límite de
+  solicitudes
+  E007 · Rechazo del consentimiento informado
+  E008 · Fallo de comunicación o servicio no
+  disponible
+end note
+@enduml

@@ -1,0 +1,113 @@
+@startuml
+' DOC-ADM-03. Se muestran archivos representativos y dependencias verificadas.
+title Vista de Desarrollo y Organización de Paquetes de Software\nSistema Web P2P · EPIS UPT · DOC-ADM-03
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam defaultTextAlignment left
+skinparam packageStyle rectangle
+skinparam packageBorderColor #3A4E70
+skinparam packageFontColor #1C2A59
+skinparam artifactBackgroundColor #FFFFFF
+skinparam artifactBorderColor #8594AA
+skinparam artifactFontColor #1C2A59
+skinparam ArrowColor #486286
+skinparam nodesep 26
+skinparam ranksep 40
+skinparam linetype polyline
+
+package "aplicacion/frontend/" as FE #F0F5FC {
+  artifact "index.html" as Index
+  package "src/" as Src #FAFCFF {
+    artifact "main.tsx\nApp.tsx" as Entry
+    package "components/" as Components #FFFFFF {
+      artifact "LoginOtpView.tsx · ConsentModalView.tsx\nProfileAvailabilityView.tsx · OfferPublishView.tsx\nRecommendationFeedView.tsx · StudentBookingsView.tsx\nMentorSessionsView.tsx · CertificateDownloadView.tsx\nSessionAttendanceView.tsx · BitacoraFormView.tsx\nPostSessionSurveyModal.tsx" as Views
+      artifact "AdminDashboardView.tsx\nAdminScheduleUploadView.tsx\nCurriculumCatalogView.tsx\nHealthStatus.tsx" as AdminViews #FFF3CB
+      package "layout/" as Layout #FFFFFF {
+        artifact "AppLayout.tsx\nRoleNavigation.tsx\nHeader.tsx · Footer.tsx" as LayoutFiles
+      }
+      package "auth/" as Protected #FFFFFF {
+        artifact "ProtectedView.tsx" as ProtectedFile
+      }
+    }
+    package "context/" as Context #FFFFFF {
+      artifact "AuthContext.tsx" as AuthState
+    }
+    package "navigation/" as Navigation #FFFFFF {
+      artifact "navigationConfig.ts\nnavigationPermissions.ts" as NavFiles
+    }
+    package "services/" as Client #FFFFFF {
+      artifact "apiClient.ts · roleService.ts\nspacesService.ts · bitacoraService.ts\nofferService.ts" as AdminClient #FFF3CB
+      artifact "authService.ts · consentService.ts\nprofileService.ts · recommendationService.ts\nbookingService.ts · attendanceService.ts\nsurveyService.ts · certificateService.ts" as ClientFiles
+    }
+    package "data/" as Data #FFFFFF {
+      artifact "types.ts\nEstado de salud" as DataFiles
+    }
+  }
+}
+
+package "aplicacion/backend/" as BE #F2F7F3 {
+  package "app/" as App #FAFCFA {
+    artifact "main.py\nFastAPI · app" as BackendEntry
+    package "api/v1/" as Api #FFFFFF {
+      artifact "api.py\napi_router" as Router
+      package "endpoints/" as Endpoints #FFFFFF {
+        artifact "roles.py · spaces.py · curriculum.py\nquorum.py · bitacora.py · health.py" as AdminEndpoints #FFF3CB
+        artifact "auth.py · consent.py · profiles.py\noffers.py · recommendations.py · bookings.py\nattendance.py · survey.py · certificates.py\nsimulation.py" as OtherEndpoints
+      }
+    }
+    package "core/" as Core #FFFFFF {
+      artifact "config.py · dependencies.py\nsecurity.py · identity.py" as Security
+    }
+    package "schemas/" as Schemas #FFFFFF {
+      artifact "auth.py · google_auth.py · offer.py\nbooking.py · roles.py · spaces.py\ncurriculum.py · bitacora.py · certificate.py" as Contracts
+    }
+    package "services/" as Business #FFFFFF {
+      artifact "role_service.py · schedule_parser_service.py\ncurriculum_service.py · booking_service.py\nbitacora_service.py" as AdminBusiness #FFF3CB
+      artifact "auth_service.py · consent_service.py\nprofile_service.py · offer_service.py\nrecommendation_service.py · simulation_service.py\nattendance_service.py · survey_service.py\ncertificate_service.py · virtual_room_service.py" as Domain
+      artifact "email_service.py · storage_service.py" as Integration
+    }
+    package "models/" as Models #FFFFFF {
+      artifact "schedule.py · roles.py · curriculum.py\nauth.py · consent.py · profile.py\noffer.py · booking.py · attendance.py\nbitacora.py · survey.py · certificate.py" as ORM
+    }
+    package "db/" as DB #FFFFFF {
+      artifact "session.py\nBase · sesiones SQLAlchemy\nLos endpoints reciben la sesión" as Sessions
+    }
+  }
+}
+
+cloud "Google Identity\nServidor SMTP\nSupabase Storage\n(según configuración)" as External #F8FAFC
+database "PostgreSQL\nSupabase según entorno" as PostgreSQL
+
+Index .down.> Entry : carga main.tsx
+Entry .down.> Components : monta las vistas
+Entry .left.> Context : AuthProvider
+Entry .right.> Navigation : pestañas y permisos
+Components .down.> Client : llama por función
+Context .down.> Client : acceso y consentimiento
+AdminClient .right.> Data : tipos de salud
+Client .down.> Router : HTTP(S) /api/v1 · JSON o multipart
+BackendEntry .left.> Router : registra rutas
+Router .down.> Endpoints : incluye routers
+Endpoints .left.> Core : aplica seguridad
+Endpoints .right.> Schemas : valida y serializa
+Endpoints .down.> Business : delega operaciones
+Models .down.> DB : importa Base
+Business .down.> Models : consulta y modifica datos
+Sessions .down.> PostgreSQL : conexión SQL
+Business .right.> External : usa integraciones
+
+Views -[hidden]right- AdminViews
+Views -[hidden]down- Layout
+AdminViews -[hidden]down- Protected
+AdminEndpoints -[hidden]right- OtherEndpoints
+AdminBusiness -[hidden]right- Domain
+Domain -[hidden]down- Integration
+
+legend bottom
+  <back:#FFF3CB>   </back> Archivos usados por las operaciones del Administrador. Varios se comparten con otros perfiles.
+  Las flechas punteadas muestran dependencias o llamadas representativas, orientadas hacia lo que se usa.
+  Las carpetas muestran una selección de archivos.
+endlegend
+@enduml

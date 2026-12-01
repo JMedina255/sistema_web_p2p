@@ -1,0 +1,41 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-022_caso_de_uso.puml
+left to right direction
+title CUS-022 — Configurar parámetros de corte y penalización\nCaso de uso · DOC-ADM-02 · Escenario propuesto
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-022 — Configurar parámetros de\ncorte y penalización" as UC #FFF2CB
+  usecase "A002 · Consultar valores\nvigentes" as q #FFF2CB
+  usecase "Validar valores y alcance\ntemporal" as v #FFF2CB
+  usecase "Registrar configuración\nautorizada" as g #FFF2CB
+}
+a -- UC
+a -- q
+UC ..> q : <<include>>
+UC ..> v : <<include>>
+UC ..> g : <<include>>
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Cancelar modificación
+  A002 · Consultar sin modificar
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Valores incompatibles
+  E002 · Sin permiso
+  E003 · Fallo al aplicar
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

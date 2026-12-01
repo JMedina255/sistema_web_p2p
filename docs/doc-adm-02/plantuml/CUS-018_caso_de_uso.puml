@@ -1,0 +1,52 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-018_caso_de_uso.puml
+left to right direction
+title CUS-018 — Gestionar justificación de inasistencia a sesión\nCaso de uso · DOC-ADM-02 · Escenario propuesto
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Estudiante Mentoreado" as m
+actor "Responsable académico\n(previsto)" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-018 — Gestionar justificación\nde inasistencia a sesión" as UC #FFF2CB
+  usecase "Consultar inasistencia en Mis\nreservas" as h #EBF3FB
+  usecase "Registrar justificación" as r #FFF2CB
+  usecase "Evaluar justificación" as v #FFF2CB
+  usecase "A001 · Solicitar información\nadicional" as s #FFF2CB
+  usecase "A002 · Rechazar justificación" as j #FFF2CB
+  usecase "Consultar resolución" as q #FFF2CB
+}
+m -- h
+m -- r
+m -- q
+a -- v
+UC ..> r : fase prevista
+UC ..> v : fase prevista
+v ..> r : requiere solicitud
+s ..> v : <<extend>>\n[Motivo insuficiente]
+j ..> v : <<extend>>\n[Criterios incumplidos]
+q ..> v : requiere resolución
+m -- UC
+a -- UC
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Solicitar información adicional
+  A002 · Rechazar justificación
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Reserva no elegible
+  E002 · Justificación incompleta o duplicada
+  E003 · Fallo de registro
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

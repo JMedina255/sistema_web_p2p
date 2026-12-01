@@ -1,0 +1,40 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-011_caso_de_uso.puml
+left to right direction
+title CUS-011 — Exportar reportes ejecutivos consolidados\nCaso de uso · DOC-ADM-02 · Escenario propuesto
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-011 — Exportar reportes\nejecutivos consolidados" as UC #FFF2CB
+  usecase "Preparar filtros y vista\nprevia" as f #FFF2CB
+  usecase "Validar datos y formato" as v #FFF2CB
+  usecase "Generar y descargar archivo" as d #FFF2CB
+}
+a -- UC
+UC ..> f : <<include>>
+UC ..> v : <<include>>
+UC ..> d : <<include>>
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Cambiar filtros
+  A002 · Sin información
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Acceso restringido
+  E002 · Fallo de generación
+  E003 · Formato no definido
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml

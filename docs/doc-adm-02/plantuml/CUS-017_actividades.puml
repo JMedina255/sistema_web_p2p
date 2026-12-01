@@ -1,0 +1,96 @@
+@startuml
+' CUS-017 — Configurar ambientes físicos y virtuales
+' Estado: Implementación parcial: importación y consulta de cronogramas; configuración virtual pendiente
+' Fuente: catálogo consolidado DOC-H02, línea base 044d2a8.
+' Los reintentos no explícitos se realizan desde la interfaz; el diagrama no certifica implementación.
+' Las ramas de entrada representan interacciones independientes; no requieren simultaneidad.
+title CUS-017 — Configurar ambientes físicos y virtuales\nActividades · DOC-ADM-02\nAlcance parcial o pendiente de validación
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #475569
+skinparam activity {
+  BackgroundColor #F8FAFC
+  BorderColor #1C2A59
+  FontColor #1C2A59
+  DiamondBackgroundColor #FEF9C3
+  DiamondBorderColor #B99451
+}
+skinparam swimlane {
+  BorderColor #CBD5E1
+  TitleBackgroundColor #1C2A59
+  TitleFontColor #FFFFFF
+}
+
+|Sistema Web P2P|
+start
+if (¿Gestión administrativa de\ncronogramas?) then (Sí)
+|Administrador institucional|
+  :Abrir Cronograma de Aulas (RF10);
+|Sistema Web P2P|
+  if (¿Autorizado? [E004]) then (Sí)
+|Administrador institucional|
+    :Seleccionar o arrastrar archivo oficial\nRevisar nombre y tamaño;
+|Sistema Web P2P|
+    if (¿Desea enviar el archivo? [A001]) then (Sí)
+|Administrador institucional|
+      if (¿Archivo Excel o PDF admitido, máximo 15 MB?\n[E001]) then (Sí)
+|Sistema Web P2P|
+        :Procesar cronograma y actualizar franjas;
+        if (¿Procesamiento correcto? [E002]) then (Sí)
+          :Mostrar resumen y reservas preservadas\ncuando se informa;
+          else (No)
+          :Mostrar error sin confirmar\nactualización;
+        endif
+        else (No)
+        :Mostrar rechazo y permitir otro archivo [E001];
+      endif
+      else (No)
+      (E)
+      detach
+    endif
+|Administrador institucional|
+    (C)
+    :Consultar franjas y filtrar aula o día\n[A002];
+|Sistema Web P2P|
+    if (¿Consulta correcta? [E003]) then (Sí)
+      :Mostrar tabla o ausencia de\ncoincidencias;
+      else (No)
+      :Mostrar fallo de consulta;
+    endif
+    else (No)
+    :Restringir acceso;
+  endif
+  stop
+else (No)
+|Sistema Web P2P|
+  (M)
+  detach
+endif
+
+|Estudiante Mentor|
+(M)
+  :Programar oferta en CUS-006;
+|Sistema Web P2P|
+  if (¿Modalidad presencial?) then (Sí)
+    :Consultar aulas libres durante toda la\nsesión;
+    else (No)
+    :Mostrar campo de enlace virtual [A003];
+    note right #FFF2CB
+      Administración de proveedores: prevista.
+    end note
+  endif
+stop
+
+|Sistema Web P2P|
+(E)
+:Quitar la selección con «Cancelar» [A001];
+(C)
+detach
+legend bottom
+  <b>Retorno o finalización</b>
+  Cancelar o recibir un rechazo de formato permite elegir otro archivo. Una consulta de
+  franjas no reserva aulas.
+  <back:#FFF2CB>  </back> Flujo o alcance propuesto.
+endlegend
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-020_caso_de_uso.puml
+left to right direction
+title CUS-020 — Gestionar catálogo curricular y asignaturas\nCaso de uso · DOC-ADM-02 · Flujo identificado
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Administrador\ninstitucional" as a
+actor "Visitante / Mentor /\nMentoreado" as u
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-020 — Gestionar catálogo\ncurricular y asignaturas" as UC #EBF3FB
+  usecase "A001 · Consultar catálogo" as q #EBF3FB
+  usecase "Registrar asignatura o tema" as g #EBF3FB
+  usecase "A002 · Editar asignatura o\ntema" as e #EBF3FB
+  usecase "A003 · Desactivar registro" as d #EBF3FB
+  usecase "Validar datos de alta" as v #EBF3FB
+}
+a -- UC
+u -- q
+a -- q
+g ..> UC : <<extend>>\n[Nuevo registro]
+e ..> UC : <<extend>>\n[Registro seleccionado]
+d ..> UC : <<extend>>\n[Registro seleccionado]
+g ..> v : <<include>>
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Buscar o consultar sin modificación
+  A002 · Editar asignatura o tema
+  A003 · Desactivar registro
+  A004 · Cancelar edición
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Datos inválidos o duplicados
+  E002 · Acceso sin privilegios
+  E003 · Fallo de consulta o guardado
+  E004 · Registro no modificable
+end note
+@enduml

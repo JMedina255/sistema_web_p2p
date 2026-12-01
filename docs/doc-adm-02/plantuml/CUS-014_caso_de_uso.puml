@@ -1,0 +1,50 @@
+@startuml
+' DOC-ADM-02: revisión de CUS-014_caso_de_uso.puml
+left to right direction
+title CUS-014 — Emitir constancia de horas de mentoría\nCaso de uso · DOC-ADM-02 · Alcance parcial o validación pendiente
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #334155
+skinparam actorBorderColor #1C2A59
+skinparam usecaseBorderColor #1C2A59
+skinparam rectangleBorderColor #1C2A59
+skinparam noteBackgroundColor #F8FAFC
+skinparam noteBorderColor #64748B
+actor "Estudiante Mentor" as m
+actor "Administrador\ninstitucional" as a
+rectangle "Sistema Web P2P — EPIS-UPT" {
+  usecase "CUS-014 — Emitir constancia de\nhoras de mentoría" as UC #EBF3FB
+  usecase "Consultar resumen de horas" as h #EBF3FB
+  usecase "Comprobar elegibilidad" as v #EBF3FB
+  usecase "CUS-019 · Visar horas (previo)" as c19 #EBF3FB
+  usecase "Descargar constancia PDF" as d #EBF3FB
+  usecase "Verificar constancia por folio" as q #EBF3FB
+}
+m -- UC
+a -- c19
+m -- h
+m -- d
+m -- q
+UC ..> v : <<include>>
+v ..> h : utiliza horas visadas
+h ..> c19 : se nutre del visado
+d ..> UC : requiere constancia emitida
+q ..> UC : consulta folio emitido
+note top of UC
+  <b>Variantes del flujo</b>
+  A001 · Horas insuficientes
+  A002 · Constancia ya emitida
+  A003 · Revisar horas pendientes
+end note
+note bottom of UC
+  <b>Excepciones y restricciones</b>
+  E001 · Resumen no disponible
+  E002 · No elegible o no autorizado
+  E003 · Fallo de emisión/descarga/verificación
+end note
+legend bottom
+  <back:#EBF3FB>  </back> Función identificada · verificar entorno cuando corresponda
+  <back:#FFF2CB>  </back> Alcance propuesto
+endlegend
+@enduml
